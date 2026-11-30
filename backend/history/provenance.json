@@ -1,13 +1,13 @@
 {
   "season": "2026-2027",
-  "retrievedAt": "2026-11-23T12:29:28.884638+00:00",
+  "retrievedAt": "2026-11-30T20:28:49.332759+00:00",
   "pools": {
     "1001": {
       "pageUrl": "https://nlpetanque.nl/topdivisie-2026-2027-1001/",
-      "pageSha256": "e06d383b582afd1630b89b8aeca12ee77f7bbb7cfcfeab16f10b68057fdd69c4",
+      "pageSha256": "37bf1bb9fa8c209dc35e3305c7b40c97bec43d4f30443662642a319a70ed76ef",
       "coverage": {
-        "publishedCompletedCount": 19,
-        "validatedCount": 19,
+        "publishedCompletedCount": 23,
+        "validatedCount": 23,
         "excludedCount": 0,
         "coverageComplete": true
       },
@@ -287,15 +287,67 @@
           "metadataSha256": "0c2569ad13ad8b5eb9eb9746a525bc7d840ec63624890d9d7222298c658e2d23",
           "gamesSha256": "301c1f2d9d2381e7112fb1bb60ce09ec8ad021cd5b3b5a3afa143be2941bd114",
           "playerLineupSha256": "870678db023bf1335d7935c218ac518b63387429bba03e281243fbf77a2a4f31"
+        },
+        {
+          "matchId": "100121",
+          "workbookUrl": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/100121.xlsx",
+          "workbookSha256": "61590903953b7ab7b40e98b58277b0d1d9b991990664f46bf8eec6135f09fcc7",
+          "workbookDate": "2026-11-28",
+          "preservedResultDate": "2026-11-28T12:00:00.000Z",
+          "rawTotals": [
+            122,
+            107
+          ],
+          "metadataSha256": "6e08710e066f1646f2a64d0ed1352f09c07dd5a8ea386637134806b4d5ad4f4d",
+          "gamesSha256": "8e5d3186bcb571c664ed8461d2c0d65b7111c6d8277401efd877bf2ec2d683b7",
+          "playerLineupSha256": "f44e12fcac7b07eb016fca583f91fc13b7085d321f47be6970864969ff1162bc"
+        },
+        {
+          "matchId": "100122",
+          "workbookUrl": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/100122.xlsx",
+          "workbookSha256": "2ee44dabe89e781450409b75c5e37e2cac000e167be54df4c3b9e088dbb5a30c",
+          "workbookDate": "2026-11-28",
+          "preservedResultDate": "2026-11-28T12:00:00.000Z",
+          "rawTotals": [
+            124,
+            98
+          ],
+          "metadataSha256": "45b84a4978a99ebc61a046856b435b132e67faf91fd21e0ab16b8bd67777067b",
+          "gamesSha256": "7aa1a7fa81ff2f16f1380b6e041ffbac3be617019a0e619e70e99e1ebfd49681",
+          "playerLineupSha256": "ec8f1e7c9bf04ca7e968d45f8d2e4ca41941d1c74fe0d792877f8d3d0b6a6f89"
+        },
+        {
+          "matchId": "100123",
+          "workbookUrl": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/100123.xlsx",
+          "workbookSha256": "ed6e83c7d1150f7d34bf4bb3d1ff95b0d38b42617b19456248f86bdb4e239bff",
+          "workbookDate": "2026-11-28",
+          "preservedResultDate": "2026-11-28T12:00:00.000Z",
+          "rawTotals": [
+            99,
+            118
+          ],
+          "metadataSha256": "ec20f1d8afabe0e18910064a0d4d85bf7c8a9e3ec39c3f15b08389714962e347",
+          "gamesSha256": "944ac73d3cf24901dd434ee7a903b409c79d5c6c185b3dd7e4a5a3e4baa5275f",
+          "playerLineupSha256": "19c1456573f7dd9a230e7eeb369a067e45244fe2b1215bf48b2a771a78b364a6"
+        },
+        {
+          "matchId": "100124",
+          "workbookUrl": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/100124.xlsx",
+          "workbookSha256": "cad8d1b42b4d596d0bcbbe0f574c50e700c3b4f65ee817ca5af38505b6a83edb",
+          "workbookDate": "2026-11-28",
+          "preservedResultDate": "2026-11-28T12:00:00.000Z",
+          "rawTotals": [
+            142,
+            87
+          ],
+          "metadataSha256": "56486fd4f7e7952e515f937895f62e5f17f13a115bfd46c63b4086f4c32b50bc",
+          "gamesSha256": "e569e5afa6efa97852ac8e1b0719c58d92fd8088cec9a0ce8d0ca68ef820927a",
+          "playerLineupSha256": "d9d44f46940790745f89ec8f4f8b1166648c177a67adee03e373cc5e0f21fb6b"
         }
       ],
       "standingsVerified": true,
       "unavailableWorkbookMatchIds": [
         "100107",
-        "100121",
-        "100122",
-        "100123",
-        "100124",
         "100125",
         "100126",
         "100127",
@@ -330,14 +382,14 @@
         "100156"
       ],
       "standingsVerifiedAt": "2026-11-18T09:15:21.792532+00:00",
-      "workbookAvailabilityCheckedAt": "2026-11-23T12:29:28.884638+00:00"
+      "workbookAvailabilityCheckedAt": "2026-11-30T20:28:49.332759+00:00"
     },
     "2001": {
       "pageUrl": "https://nlpetanque.nl/2e-divisie-2026-2027-2001/",
-      "pageSha256": "14aa9afbaa97d2d4b82dac859597897378019a181161e15216cfd838625d0463",
+      "pageSha256": "bdef63f448957263a482fd4b67523fdfc87994a54191fa59e7d74340fc0b8467",
       "coverage": {
-        "publishedCompletedCount": 20,
-        "validatedCount": 20,
+        "publishedCompletedCount": 24,
+        "validatedCount": 24,
         "excludedCount": 0,
         "coverageComplete": true
       },
@@ -647,14 +699,66 @@
           "metadataSha256": "63f9d5631ca1a68e544896ff00505c56b9664b54ccf664972a15ff8e7969ad3a",
           "gamesSha256": "2be8bf1cf03649d531383cada3870009daf9fc734f2815c3fe57dbbcbf4d77c6",
           "playerLineupSha256": "af40fdd0daffc0c8e0d0874bc9a1e7d02506e2ee0160c7512beccb36dd38fdef"
+        },
+        {
+          "matchId": "200121",
+          "workbookUrl": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/200121.xlsx",
+          "workbookSha256": "09f177d176d0cccae74bd2f1d08ee7499a0214f7ecc338511737446934162e67",
+          "workbookDate": "2026-11-28",
+          "preservedResultDate": "2026-11-28T12:00:00.000Z",
+          "rawTotals": [
+            97,
+            129
+          ],
+          "metadataSha256": "852139962eeb66074d8c0b34d080bb6d9e8897af72d6b50f156accab8298a0aa",
+          "gamesSha256": "1e004e3895f252da147baa19f0ddfcf97b678ff3816680d018a6684d0cbde82b",
+          "playerLineupSha256": "3430512241dbfd3dd77a2ce2fe2da78ffbfd2852e3f55dd5a006406659316018"
+        },
+        {
+          "matchId": "200122",
+          "workbookUrl": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/200122.xlsx",
+          "workbookSha256": "4877f24651a6ad9a05c2571452152bf157118b107131a847a896335b2e554202",
+          "workbookDate": "2026-11-28",
+          "preservedResultDate": "2026-11-28T12:00:00.000Z",
+          "rawTotals": [
+            136,
+            72
+          ],
+          "metadataSha256": "135a73ea273186d64875bc8795efb3b8e34443a4f4a6f3cb7b3c8b2b75193f90",
+          "gamesSha256": "068295bf9f2aff1efd788c9ca5cc7d466ce961e6e2ff49708927393ebe3646ea",
+          "playerLineupSha256": "527b13cd4d6ed0f0491a3788b6b37922b1995b72328002033e7bf610530240ef"
+        },
+        {
+          "matchId": "200123",
+          "workbookUrl": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/200123.xlsx",
+          "workbookSha256": "3de7e405915830332a0ceec1478064e778d0b37a9fce276a4b4a8853b522de56",
+          "workbookDate": "2026-11-28",
+          "preservedResultDate": "2026-11-28T12:00:00.000Z",
+          "rawTotals": [
+            111,
+            116
+          ],
+          "metadataSha256": "88d81d244bd5f242ddd2340f83873c00b1479377253a321397f033bd63c1d9f4",
+          "gamesSha256": "ef87fef9b38792369ff4fcf19275777d72fbfced7e7cc569e6bb0eb22dbe5e71",
+          "playerLineupSha256": "446ea20504653a16fdd65567c963ad05c55a4fb74923266ecb8278b7e5580da3"
+        },
+        {
+          "matchId": "200124",
+          "workbookUrl": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/200124.xlsx",
+          "workbookSha256": "899ac5f2070cefe4bdcba31fbf5c0f7a84965ab2d35174f236325ac68e0780fc",
+          "workbookDate": "2026-11-28",
+          "preservedResultDate": "2026-11-28T12:00:00.000Z",
+          "rawTotals": [
+            128,
+            93
+          ],
+          "metadataSha256": "fa6202f3098ab7e529176f7bb430aeb412751532b4310a2db6e8c96cd9b7b5af",
+          "gamesSha256": "143e0527e217bc5362e81dae8e962e0b5a7f8aa3dbf1bd9f6081b796028df94d",
+          "playerLineupSha256": "40c900848301a46b88f0f61d6cf1fdae9adb1983940d4857ed7921a0245bb43c"
         }
       ],
       "standingsVerified": true,
       "unavailableWorkbookMatchIds": [
-        "200121",
-        "200122",
-        "200123",
-        "200124",
         "200125",
         "200126",
         "200127",
@@ -689,14 +793,14 @@
         "200156"
       ],
       "standingsVerifiedAt": "2026-11-18T09:15:21.792532+00:00",
-      "workbookAvailabilityCheckedAt": "2026-11-18T09:15:21.792532+00:00"
+      "workbookAvailabilityCheckedAt": "2026-11-30T20:28:49.332759+00:00"
     },
     "2002": {
       "pageUrl": "https://nlpetanque.nl/2e-divisie-2026-2027-2002/",
-      "pageSha256": "a0c3f79f5092d01bb38bec14a4040ac9261b1e2da06d9f0a42de5f0ebfad6b23",
+      "pageSha256": "cd94ebcfed4f285448430ae6ac36e6f1878053d7e8f889461ad65e81e4e5db87",
       "coverage": {
-        "publishedCompletedCount": 20,
-        "validatedCount": 20,
+        "publishedCompletedCount": 24,
+        "validatedCount": 24,
         "excludedCount": 0,
         "coverageComplete": true
       },
@@ -983,14 +1087,66 @@
           "metadataSha256": "e23ce2f126c771967d835fc481c7c1004beb820cc5ba1f73331925613419c94d",
           "gamesSha256": "051b143257b9792f77b91d5d5c078c1476ee03a85215e4dddf8410e951400a8b",
           "playerLineupSha256": "cdc3a8e649a2be85a9ad71fa05afbda77456a4713d56ea84c88e93d358512dc3"
+        },
+        {
+          "matchId": "200221",
+          "workbookUrl": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/200221.xlsx",
+          "workbookSha256": "84b66cec8090ecf680e11aebb78ba4c4a0a028742c8c44aa60158f0575c9325a",
+          "workbookDate": "2026-11-28",
+          "preservedResultDate": "2026-11-28T12:00:00.000Z",
+          "rawTotals": [
+            124,
+            101
+          ],
+          "metadataSha256": "acc25fa47f9269097846573b941fc1a7b26a8f1f26ec0d5f51ebf8578847f778",
+          "gamesSha256": "f3c1fdbf8f975c4487edd727d42b4377c58f68d5d248287defbc6e069f3d3e00",
+          "playerLineupSha256": "465ee2a003dc9f3fb6f26ec3f043a9dd8995a77432d9ed7b5a5634eecef53324"
+        },
+        {
+          "matchId": "200222",
+          "workbookUrl": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/200222.xlsx",
+          "workbookSha256": "7c8188dd03cb6df19c1cc99712453495a31fc2fce55dda7dcd62c3621f9398f0",
+          "workbookDate": "2026-11-28",
+          "preservedResultDate": "2026-11-28T12:00:00.000Z",
+          "rawTotals": [
+            142,
+            72
+          ],
+          "metadataSha256": "5295a164ccb278b1ee1a897ff7652d29df4997a5d71f98fe40375e3626672bd5",
+          "gamesSha256": "4a831c7ff124c3c791e68a324a96d723b20ad953511436eb4371ae98802dde6c",
+          "playerLineupSha256": "e7369b219be2fd773c67729d8af254d2fd2d5595142e760e72c59c198b0b30b2"
+        },
+        {
+          "matchId": "200223",
+          "workbookUrl": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/200223.xlsx",
+          "workbookSha256": "35567a61d71fa2ea6204647e1bb7866373362262c5d6a510fe69d69d38da5fa8",
+          "workbookDate": "2026-11-28",
+          "preservedResultDate": "2026-11-28T12:00:00.000Z",
+          "rawTotals": [
+            127,
+            100
+          ],
+          "metadataSha256": "2101df89277402ffd096285bbac860eda0a6b7eb57fc1d09db108a610bf6025d",
+          "gamesSha256": "f9539b66aa451d807ae27beff11f91200b3d6daf1d8a7bd1d97e92e593473fac",
+          "playerLineupSha256": "b63cc39adfd2d7b67bf08e69677b1c9a12242a102a5d2571341756f93a6df184"
+        },
+        {
+          "matchId": "200224",
+          "workbookUrl": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/200224.xlsx",
+          "workbookSha256": "578e10224010d8f8e7f13c7f8e60c96a1b82c8917397bbdfc35f6820c0601ce1",
+          "workbookDate": "2026-11-28",
+          "preservedResultDate": "2026-11-28T12:00:00.000Z",
+          "rawTotals": [
+            142,
+            97
+          ],
+          "metadataSha256": "36f94849efdaac2aae651cda5e95abb63e539f809a7debadb8cd69286ddd7358",
+          "gamesSha256": "992c6ba77355fd183ab1eb252cf087d9e3abc4ea54e081b737f4876ca56eabaf",
+          "playerLineupSha256": "0cd751b191a8aca7380e6f95a4141df339b8a7af1dd32ed6bc4737b617779a18"
         }
       ],
       "standingsVerified": true,
       "unavailableWorkbookMatchIds": [
-        "200221",
-        "200222",
-        "200223",
-        "200224",
         "200225",
         "200226",
         "200227",
@@ -1025,7 +1181,7 @@
         "200256"
       ],
       "standingsVerifiedAt": "2026-11-18T09:15:21.792532+00:00",
-      "workbookAvailabilityCheckedAt": "2026-11-18T09:15:21.792532+00:00"
+      "workbookAvailabilityCheckedAt": "2026-11-30T20:28:49.332759+00:00"
     }
   },
   "excelDownloadAudit": {
@@ -1068,13 +1224,20 @@
           "sha256": "126a5a505c474edfcf7ae42cd35b8988ed071445ddb4e9a5055837bf61175363"
         }
       ]
+    },
+    {
+      "retrievedAt": "2026-11-23T12:29:28.884638+00:00",
+      "scope": "all linked fixture workbooks",
+      "linkedCount": 168,
+      "downloadedCount": 59,
+      "notFoundCount": 109
     }
   ],
   "latestExcelDownloadAudit": {
-    "retrievedAt": "2026-11-23T12:29:28.884638+00:00",
+    "retrievedAt": "2026-11-30T20:28:49.332759+00:00",
     "scope": "all linked fixture workbooks",
     "linkedCount": 168,
-    "downloadedCount": 59,
-    "notFoundCount": 109
+    "downloadedCount": 71,
+    "notFoundCount": 97
   }
 }
