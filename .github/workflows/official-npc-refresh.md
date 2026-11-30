@@ -64,6 +64,7 @@ safe-outputs:
   create-issue: false
   create-pull-request:
     github-token: ${{ secrets.NPC_REFRESH_PR_TOKEN }}
+    signed-commits: false
     title-prefix: "[NPC data] "
     base-branch: main
     allowed-branches: ["npc-official-refresh-*"]
