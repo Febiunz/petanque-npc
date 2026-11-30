@@ -3641,5 +3641,787 @@
       ]
     },
     "officialSource": "nlpetanque"
+  },
+  {
+    "id": "official-100121",
+    "date": "2026-11-28T12:00:00.000Z",
+    "fixtureId": "100121",
+    "matchId": "100121",
+    "matchNumber": "100121",
+    "homeTeamId": "petangeske-1",
+    "awayTeamId": "boulanimo-1",
+    "homeScore": 20,
+    "awayScore": 11,
+    "createdAt": "2026-11-30T20:28:49.332759+00:00",
+    "submittedBy": "NLpetanque official results",
+    "submittedByUid": null,
+    "officialDate": "2026-11-28",
+    "divisieId": "1001",
+    "divisie": "topdivisie",
+    "scoreFormat": "individual-games-v1",
+    "games": [
+      {
+        "slotId": "tete-1",
+        "homeScore": 4,
+        "awayScore": 13
+      },
+      {
+        "slotId": "tete-2",
+        "homeScore": 12,
+        "awayScore": 13
+      },
+      {
+        "slotId": "tete-3",
+        "homeScore": 11,
+        "awayScore": 13
+      },
+      {
+        "slotId": "tete-4",
+        "homeScore": 13,
+        "awayScore": 7
+      },
+      {
+        "slotId": "tete-5",
+        "homeScore": 13,
+        "awayScore": 10
+      },
+      {
+        "slotId": "tete-6",
+        "homeScore": 13,
+        "awayScore": 8
+      },
+      {
+        "slotId": "doublette-1",
+        "homeScore": 13,
+        "awayScore": 8
+      },
+      {
+        "slotId": "doublette-2",
+        "homeScore": 13,
+        "awayScore": 8
+      },
+      {
+        "slotId": "doublette-3",
+        "homeScore": 13,
+        "awayScore": 2
+      },
+      {
+        "slotId": "triplette-1",
+        "homeScore": 4,
+        "awayScore": 13
+      },
+      {
+        "slotId": "triplette-2",
+        "homeScore": 13,
+        "awayScore": 12
+      }
+    ],
+    "playerLineup": {
+      "source": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/100121.xlsx",
+      "games": {
+        "tete-1": {
+          "home": [
+            "Linda van der Voort"
+          ],
+          "away": [
+            "Mandy Nootenboom"
+          ]
+        },
+        "tete-2": {
+          "home": [
+            "Tom van der Voort"
+          ],
+          "away": [
+            "Teake van Bilzem"
+          ]
+        },
+        "tete-3": {
+          "home": [
+            "Stefan Scheltema"
+          ],
+          "away": [
+            "Johnny Saalmink"
+          ]
+        },
+        "tete-4": {
+          "home": [
+            "Jos van den Broek"
+          ],
+          "away": [
+            "Peter Hietbrink"
+          ]
+        },
+        "tete-5": {
+          "home": [
+            "Ricardo Saarloos"
+          ],
+          "away": [
+            "Dennis Nugteren"
+          ]
+        },
+        "tete-6": {
+          "home": [
+            "Eddie Hollestelle"
+          ],
+          "away": [
+            "Erwin Verhaaf"
+          ]
+        },
+        "doublette-1": {
+          "home": [
+            "Linda van der Voort",
+            "Eddie Hollestelle"
+          ],
+          "away": [
+            "Mandy Nootenboom",
+            "Johnny Saalmink"
+          ]
+        },
+        "doublette-2": {
+          "home": [
+            "Tom van der Voort",
+            "Paul Geertse"
+          ],
+          "away": [
+            "Erwin Verhaaf",
+            "Dennis Nugteren"
+          ]
+        },
+        "doublette-3": {
+          "home": [
+            "Ricardo Saarloos",
+            "Jos van den Broek"
+          ],
+          "away": [
+            "Teake van Bilzem",
+            "Peter Hietbrink"
+          ]
+        },
+        "triplette-1": {
+          "home": [
+            "Linda van der Voort",
+            "Tom van der Voort",
+            "Ricardo Saarloos"
+          ],
+          "away": [
+            "Mandy Nootenboom",
+            "Dennis Nugteren",
+            "Johnny Saalmink"
+          ]
+        },
+        "triplette-2": {
+          "home": [
+            "Eddie Hollestelle",
+            "Jos van den Broek",
+            "Paul Geertse"
+          ],
+          "away": [
+            "Erwin Verhaaf",
+            "Teake van Bilzem",
+            "Peter Hietbrink"
+          ]
+        }
+      },
+      "substitutions": [
+        {
+          "slotId": "triplette-1",
+          "side": "home",
+          "out": "Linda van der Voort",
+          "in": "Irini Kalivianakis"
+        }
+      ]
+    },
+    "officialSource": "nlpetanque"
+  },
+  {
+    "id": "official-100122",
+    "date": "2026-11-28T12:00:00.000Z",
+    "fixtureId": "100122",
+    "matchId": "100122",
+    "matchNumber": "100122",
+    "homeTeamId": "puk-haarlem-1",
+    "awayTeamId": "le-biberon-1",
+    "homeScore": 20,
+    "awayScore": 11,
+    "createdAt": "2026-11-30T20:28:49.332759+00:00",
+    "submittedBy": "NLpetanque official results",
+    "submittedByUid": null,
+    "officialDate": "2026-11-28",
+    "divisieId": "1001",
+    "divisie": "topdivisie",
+    "scoreFormat": "individual-games-v1",
+    "games": [
+      {
+        "slotId": "tete-1",
+        "homeScore": 13,
+        "awayScore": 12
+      },
+      {
+        "slotId": "tete-2",
+        "homeScore": 10,
+        "awayScore": 13
+      },
+      {
+        "slotId": "tete-3",
+        "homeScore": 13,
+        "awayScore": 2
+      },
+      {
+        "slotId": "tete-4",
+        "homeScore": 3,
+        "awayScore": 13
+      },
+      {
+        "slotId": "tete-5",
+        "homeScore": 13,
+        "awayScore": 2
+      },
+      {
+        "slotId": "tete-6",
+        "homeScore": 12,
+        "awayScore": 13
+      },
+      {
+        "slotId": "doublette-1",
+        "homeScore": 13,
+        "awayScore": 3
+      },
+      {
+        "slotId": "doublette-2",
+        "homeScore": 13,
+        "awayScore": 9
+      },
+      {
+        "slotId": "doublette-3",
+        "homeScore": 13,
+        "awayScore": 12
+      },
+      {
+        "slotId": "triplette-1",
+        "homeScore": 13,
+        "awayScore": 6
+      },
+      {
+        "slotId": "triplette-2",
+        "homeScore": 8,
+        "awayScore": 13
+      }
+    ],
+    "playerLineup": {
+      "source": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/100122.xlsx",
+      "games": {
+        "tete-1": {
+          "home": [
+            "Kim van Gellekom"
+          ],
+          "away": [
+            "Maaike Rosier"
+          ]
+        },
+        "tete-2": {
+          "home": [
+            "Remko de Jong"
+          ],
+          "away": [
+            "Daniël Adriaan van Dam"
+          ]
+        },
+        "tete-3": {
+          "home": [
+            "Edward Vinke"
+          ],
+          "away": [
+            "Mark Norder"
+          ]
+        },
+        "tete-4": {
+          "home": [
+            "Guus Vonck"
+          ],
+          "away": [
+            "Rens de Roos"
+          ]
+        },
+        "tete-5": {
+          "home": [
+            "Leo Bos"
+          ],
+          "away": [
+            "Romulo van Stockum"
+          ]
+        },
+        "tete-6": {
+          "home": [
+            "Marco van Saane"
+          ],
+          "away": [
+            "Jakob Huitsing"
+          ]
+        },
+        "doublette-1": {
+          "home": [
+            "Josefien Koogje",
+            "Remko de Jong"
+          ],
+          "away": [
+            "Maaike Rosier",
+            "Romulo van Stockum"
+          ]
+        },
+        "doublette-2": {
+          "home": [
+            "Leo Bos",
+            "Marco van Saane"
+          ],
+          "away": [
+            "Daniël Adriaan van Dam",
+            "Mark Norder"
+          ]
+        },
+        "doublette-3": {
+          "home": [
+            "Guus Vonck",
+            "Edward Vinke"
+          ],
+          "away": [
+            "Jakob Huitsing",
+            "Rens de Roos"
+          ]
+        },
+        "triplette-1": {
+          "home": [
+            "Josefien Koogje",
+            "Kim van Gellekom",
+            "Remko de Jong"
+          ],
+          "away": [
+            "Zoë Bult",
+            "Jakob Huitsing",
+            "Rens de Roos"
+          ]
+        },
+        "triplette-2": {
+          "home": [
+            "Leo Bos",
+            "Marco van Saane",
+            "Edward Vinke"
+          ],
+          "away": [
+            "Daniël Adriaan van Dam",
+            "Mark Norder",
+            "Romulo van Stockum"
+          ]
+        }
+      },
+      "substitutions": [
+        {
+          "slotId": "triplette-1",
+          "side": "away",
+          "out": "Zoë Bult",
+          "in": "Maaike Rosier"
+        }
+      ]
+    },
+    "officialSource": "nlpetanque"
+  },
+  {
+    "id": "official-100123",
+    "date": "2026-11-28T12:00:00.000Z",
+    "fixtureId": "100123",
+    "matchId": "100123",
+    "matchNumber": "100123",
+    "homeTeamId": "t-zwijntje-1",
+    "awayTeamId": "pv-gouda-1",
+    "homeScore": 9,
+    "awayScore": 22,
+    "createdAt": "2026-11-30T20:28:49.332759+00:00",
+    "submittedBy": "NLpetanque official results",
+    "submittedByUid": null,
+    "officialDate": "2026-11-28",
+    "divisieId": "1001",
+    "divisie": "topdivisie",
+    "scoreFormat": "individual-games-v1",
+    "games": [
+      {
+        "slotId": "tete-1",
+        "homeScore": 0,
+        "awayScore": 13
+      },
+      {
+        "slotId": "tete-2",
+        "homeScore": 13,
+        "awayScore": 6
+      },
+      {
+        "slotId": "tete-3",
+        "homeScore": 13,
+        "awayScore": 4
+      },
+      {
+        "slotId": "tete-4",
+        "homeScore": 12,
+        "awayScore": 13
+      },
+      {
+        "slotId": "tete-5",
+        "homeScore": 13,
+        "awayScore": 8
+      },
+      {
+        "slotId": "tete-6",
+        "homeScore": 10,
+        "awayScore": 13
+      },
+      {
+        "slotId": "doublette-1",
+        "homeScore": 7,
+        "awayScore": 13
+      },
+      {
+        "slotId": "doublette-2",
+        "homeScore": 9,
+        "awayScore": 13
+      },
+      {
+        "slotId": "doublette-3",
+        "homeScore": 13,
+        "awayScore": 9
+      },
+      {
+        "slotId": "triplette-1",
+        "homeScore": 4,
+        "awayScore": 13
+      },
+      {
+        "slotId": "triplette-2",
+        "homeScore": 5,
+        "awayScore": 13
+      }
+    ],
+    "playerLineup": {
+      "source": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/100123.xlsx",
+      "games": {
+        "tete-1": {
+          "home": [
+            "Diana Logtenberg-de Wolf"
+          ],
+          "away": [
+            "Sandy Rikkers"
+          ]
+        },
+        "tete-2": {
+          "home": [
+            "Christian Saurel"
+          ],
+          "away": [
+            "Mohammadi Jadoun"
+          ]
+        },
+        "tete-3": {
+          "home": [
+            "Wim Boluijt"
+          ],
+          "away": [
+            "Stephan Tabben"
+          ]
+        },
+        "tete-4": {
+          "home": [
+            "Fabian Biesheuvel"
+          ],
+          "away": [
+            "Marcel Stok"
+          ]
+        },
+        "tete-5": {
+          "home": [
+            "Vince Exalto"
+          ],
+          "away": [
+            "Marcel van Nieuwenhuizen"
+          ]
+        },
+        "tete-6": {
+          "home": [
+            "Niels Saurel"
+          ],
+          "away": [
+            "Jos van de Water"
+          ]
+        },
+        "doublette-1": {
+          "home": [
+            "Eva Knoppersen",
+            "Jeroen Brinks"
+          ],
+          "away": [
+            "Katy Kamps-Bosch",
+            "Mohammadi Jadoun"
+          ]
+        },
+        "doublette-2": {
+          "home": [
+            "Niels Saurel",
+            "Wim Boluijt"
+          ],
+          "away": [
+            "Sandy Rikkers",
+            "Stephan Tabben"
+          ]
+        },
+        "doublette-3": {
+          "home": [
+            "Ferdinand Wiese",
+            "Vince Exalto"
+          ],
+          "away": [
+            "Jos van de Water",
+            "Marcel van Nieuwenhuizen"
+          ]
+        },
+        "triplette-1": {
+          "home": [
+            "Eva Knoppersen",
+            "Ferdinand Wiese",
+            "Vince Exalto"
+          ],
+          "away": [
+            "Sandy Rikkers",
+            "Marcel van Nieuwenhuizen",
+            "Mohammadi Jadoun"
+          ]
+        },
+        "triplette-2": {
+          "home": [
+            "Christian Saurel",
+            "Jeroen Brinks",
+            "Wim Boluijt"
+          ],
+          "away": [
+            "Jos van de Water",
+            "Marcel Stok",
+            "Stephan Tabben"
+          ]
+        }
+      },
+      "substitutions": [
+        {
+          "slotId": "triplette-2",
+          "side": "home",
+          "out": "Jeroen Brinks",
+          "in": "Niels Saurel"
+        }
+      ]
+    },
+    "officialSource": "nlpetanque"
+  },
+  {
+    "id": "official-100124",
+    "date": "2026-11-28T12:00:00.000Z",
+    "fixtureId": "100124",
+    "matchId": "100124",
+    "matchNumber": "100124",
+    "homeTeamId": "jbc-t-dupke-1",
+    "awayTeamId": "cdp-les-cailloux-1",
+    "homeScore": 29,
+    "awayScore": 2,
+    "createdAt": "2026-11-30T20:28:49.332759+00:00",
+    "submittedBy": "NLpetanque official results",
+    "submittedByUid": null,
+    "officialDate": "2026-11-28",
+    "divisieId": "1001",
+    "divisie": "topdivisie",
+    "scoreFormat": "individual-games-v1",
+    "games": [
+      {
+        "slotId": "tete-1",
+        "homeScore": 12,
+        "awayScore": 13
+      },
+      {
+        "slotId": "tete-2",
+        "homeScore": 13,
+        "awayScore": 12
+      },
+      {
+        "slotId": "tete-3",
+        "homeScore": 13,
+        "awayScore": 8
+      },
+      {
+        "slotId": "tete-4",
+        "homeScore": 13,
+        "awayScore": 8
+      },
+      {
+        "slotId": "tete-5",
+        "homeScore": 13,
+        "awayScore": 9
+      },
+      {
+        "slotId": "tete-6",
+        "homeScore": 13,
+        "awayScore": 5
+      },
+      {
+        "slotId": "doublette-1",
+        "homeScore": 13,
+        "awayScore": 6
+      },
+      {
+        "slotId": "doublette-2",
+        "homeScore": 13,
+        "awayScore": 1
+      },
+      {
+        "slotId": "doublette-3",
+        "homeScore": 13,
+        "awayScore": 9
+      },
+      {
+        "slotId": "triplette-1",
+        "homeScore": 13,
+        "awayScore": 8
+      },
+      {
+        "slotId": "triplette-2",
+        "homeScore": 13,
+        "awayScore": 8
+      }
+    ],
+    "playerLineup": {
+      "source": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/100124.xlsx",
+      "games": {
+        "tete-1": {
+          "home": [
+            "Elise Nuijten"
+          ],
+          "away": [
+            "Elke van der Linden"
+          ]
+        },
+        "tete-2": {
+          "home": [
+            "Dennis Mul"
+          ],
+          "away": [
+            "Marwin van Diermen"
+          ]
+        },
+        "tete-3": {
+          "home": [
+            "Moussa Agzoul"
+          ],
+          "away": [
+            "Sebastiaan Diemel"
+          ]
+        },
+        "tete-4": {
+          "home": [
+            "Joey van Doorn"
+          ],
+          "away": [
+            "Leroy Arnhem"
+          ]
+        },
+        "tete-5": {
+          "home": [
+            "Jeroen Bleyen"
+          ],
+          "away": [
+            "Justin Wuring"
+          ]
+        },
+        "tete-6": {
+          "home": [
+            "Wietse van Keulen"
+          ],
+          "away": [
+            "Dennis Peterse"
+          ]
+        },
+        "doublette-1": {
+          "home": [
+            "Elise Nuijten",
+            "Wietse van Keulen"
+          ],
+          "away": [
+            "Anette Boluijt",
+            "Dennis Peterse"
+          ]
+        },
+        "doublette-2": {
+          "home": [
+            "Moussa Agzoul",
+            "Khalid Elyazidi"
+          ],
+          "away": [
+            "Sebastiaan Diemel",
+            "Tristan de Leeuw"
+          ]
+        },
+        "doublette-3": {
+          "home": [
+            "Dennis Mul",
+            "Joey van Doorn"
+          ],
+          "away": [
+            "Justin Wuring",
+            "Marwin van Diermen"
+          ]
+        },
+        "triplette-1": {
+          "home": [
+            "Marion Oosterveen-Smeelen",
+            "Joey van Doorn",
+            "Ad Wagenaars"
+          ],
+          "away": [
+            "Elke van der Linden",
+            "Sebastiaan Diemel",
+            "Tristan de Leeuw"
+          ]
+        },
+        "triplette-2": {
+          "home": [
+            "Jeroen Bleyen",
+            "Moussa Agzoul",
+            "Khalid Elyazidi"
+          ],
+          "away": [
+            "Anette Boluijt",
+            "Dennis Peterse",
+            "Leroy Arnhem"
+          ]
+        }
+      },
+      "substitutions": [
+        {
+          "slotId": "doublette-3",
+          "side": "home",
+          "out": "Dennis Mul",
+          "in": "Jeroen Bleyen"
+        },
+        {
+          "slotId": "doublette-2",
+          "side": "away",
+          "out": "Tristan de Leeuw",
+          "in": "Elke van der Linden"
+        },
+        {
+          "slotId": "triplette-1",
+          "side": "home",
+          "out": "Marion Oosterveen-Smeelen",
+          "in": "Elise Nuijten"
+        },
+        {
+          "slotId": "triplette-2",
+          "side": "away",
+          "out": "Leroy Arnhem",
+          "in": "Marwin van Diermen"
+        }
+      ]
+    },
+    "officialSource": "nlpetanque"
   }
 ]
