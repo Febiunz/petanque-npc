@@ -219,7 +219,7 @@ cd frontend && npm run preview
 - GitHub Actions workflow: `.github/workflows/azure-deploy.yml`
 - Deployment triggered on push to `main` branch
 - Workflow uploads every `backend/data/*.json` file to container `data` with `--overwrite true`, including results, teams and schedules. Live results and edits not present in the repository are replaced on deployment.
-- The weekday official NPC refresh runs Monday-Friday at 07:12 Europe/Amsterdam time, including daylight-saving adjustments, and proposes match/provenance and date-only schedule patches. Refresh branches use direct pushes and may contain unsigned commits; branch rules must permit them. The separate auto-merge workflow checks the author and file scope, rejects schedule identity changes, and leaves branch protections in force; a successful merge uses the same Azure deployment, not a direct blob write.
+- The weekday official NPC refresh runs Monday-Friday at 07:12 Europe/Amsterdam time, including daylight-saving adjustments, and proposes match/provenance and date-only schedule patches. Refresh branches use direct pushes and may contain unsigned commits; branch rules must permit them. The separate auto-merge workflow checks the author and file scope, rejects schedule identity changes, updates eligible branches as main advances, and leaves branch protections and manual approvals in force; a successful merge uses the same Azure deployment, not a direct blob write.
 
 ## Common Tasks and Commands
 

@@ -44,6 +44,9 @@ jobs:
       - name: Official source parser regression tests
         run: python3 -m unittest discover -s ../scripts -p 'test_*.py'
 
+      - name: Official refresh auto-merge tests
+        run: node --test ../.github/scripts/official-npc-auto-merge.test.mjs
+
       - name: Smoke test API
         env:
           PORT: '5000'

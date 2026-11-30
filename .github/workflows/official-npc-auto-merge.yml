@@ -3,54 +3,27 @@ name: Official NPC Data Refresh Auto Merge
 on:
   pull_request_target:
     branches: [main]
-    types: [opened, reopened, ready_for_review]
+    types: [opened, reopened, ready_for_review, synchronize, edited]
+  push:
+    branches: [main]
+  workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   enable-auto-merge:
-    if: >-
-      github.repository == 'Febiunz/petanque-npc' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      startsWith(github.event.pull_request.head.ref, 'npc-official-refresh-') &&
-      startsWith(github.event.pull_request.title, '[NPC data] ') &&
-      !github.event.pull_request.draft
+    if: github.repository == 'Febiunz/petanque-npc'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      # Use only GitHub API data; never check out or execute PR content.
-      - name: Enable squash auto-merge for the published data patch
+      # On pull_request_target, check out the trusted base commit, never the PR head.
+      - name: Check out trusted workflow code
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+      - name: Update and enable auto-merge for eligible data patches
         env:
           GH_TOKEN: ${{ secrets.NPC_REFRESH_PR_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        shell: bash
-        run: |
-          : "${GH_TOKEN:?Set the NPC_REFRESH_PR_TOKEN repository secret}"
-          pr_api="repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}"
-          actor_id=$(gh api user --jq '.id')
-          pr=$(gh api "$pr_api")
-          jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$HEAD_SHA" --argjson actor "$actor_id" '
-            .state == "open" and (.draft | not) and .user.id == $actor
-            and .base.ref == "main" and .head.repo.full_name == $repo
-            and .head.sha == $sha and (.head.ref | startswith("npc-official-refresh-"))
-            and (.title | startswith("[NPC data] "))
-          ' <<< "$pr" >/dev/null
-          files=$(gh api "$pr_api/files")
-          jq -e --argjson count "$(jq '.changed_files' <<< "$pr")" '
-            length == $count and length >= 2 and length <= 7
-            and any(.[]; .filename == "backend/history/provenance.json")
-            and all(.[]; .status == "modified" and (
-              .filename == "backend/history/provenance.json"
-              or (.filename | test("^backend/data/(matches|schedule)-(1001|2001|2002)\\.json$"))
-            ))
-          ' <<< "$files" >/dev/null
-          while IFS= read -r path; do
-            before=$(gh api "repos/${GITHUB_REPOSITORY}/contents/${path}?ref=$(jq -r '.base.sha' <<< "$pr")" --jq '.content' | base64 --decode)
-            after=$(gh api "repos/${GITHUB_REPOSITORY}/contents/${path}?ref=${HEAD_SHA}" --jq '.content' | base64 --decode)
-            jq -en --argjson before "$before" --argjson after "$after" '
-              ($before | map(del(.date))) == ($after | map(del(.date)))
-              and all($after[]; .date | type == "string" and test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$"))
-            ' >/dev/null
-          done < <(jq -r '.[] | select(.filename | startswith("backend/data/schedule-")) | .filename' <<< "$files")
-          gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --auto --squash --match-head-commit "$HEAD_SHA"
+        run: node .github/scripts/official-npc-auto-merge.mjs
