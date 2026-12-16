@@ -64,7 +64,10 @@ export function reconcilePool(pool, fixtures, records, teams, prior, source, gen
         || !same(record.games, score.games))) {
         throw new Error(`Existing official result conflicts with official workbook: ${id}`);
       }
-      const resultDate = row.adjustedDate || workbook.date;
+      if (row.adjustedDate && row.adjustedDate !== workbook.date) {
+        throw new Error(`Official played date requires re-verification: ${id}`);
+      }
+      const resultDate = workbook.date;
       if (!record) {
         record = {
           id: `official-${id}`, date: `${resultDate}T12:00:00.000Z`, fixtureId: id, matchId: id, matchNumber: id,
@@ -89,7 +92,7 @@ export function reconcilePool(pool, fixtures, records, teams, prior, source, gen
       const playedDate = `${resultDate}T12:00:00.000Z`;
       if (record.date.slice(0, 10) !== resultDate || record.officialDate !== resultDate) {
         dateChanges.push({ matchId: id, previousDate: record.date, previousOfficialDate: record.officialDate,
-          date: playedDate, sourceUrl: row.adjustedDate ? source.pageUrl : row.workbookUrl });
+          date: playedDate, sourceUrl: row.workbookUrl });
         record.date = playedDate;
         record.officialDate = resultDate;
       }
@@ -101,13 +104,13 @@ export function reconcilePool(pool, fixtures, records, teams, prior, source, gen
       if (!previousSource && workbook.missingPlayerNames) entry.missingPlayerNames = workbook.missingPlayerNames;
       validated.push(entry);
     }
-    const date = row.adjustedDate || (row.workbook ? row.workbook.date : row.roundDate);
+    const date = row.workbook ? row.workbook.date : row.adjustedDate || row.roundDate;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date))) {
       throw new Error(`Invalid official date: ${id}`);
     }
     if (fixture.date !== date) {
       dateChanges.push({ matchId: id, previousScheduleDate: fixture.date, date,
-        sourceUrl: row.adjustedDate ? source.pageUrl : row.workbook ? row.workbookUrl : source.pageUrl });
+        sourceUrl: row.workbook ? row.workbookUrl : source.pageUrl });
       fixture.date = date;
     }
   }

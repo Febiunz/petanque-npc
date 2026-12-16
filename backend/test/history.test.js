@@ -55,24 +55,24 @@ test('refresh cannot call missing published results, incomplete inventories or w
 });
 
 test('refresh updates dates only on existing fixtures and preserves played-date workbook exceptions', async () => {
-  const { run, fixture, record, source } = await officialSnapshotCase();
+  const { run, fixture, record, source, prior } = await officialSnapshotCase();
   const rescheduled = structuredClone(source);
   rescheduled.fixtures[0].workbook.date = '2026-11-21';
-  const updated = run({ source: rescheduled });
+  const earlierCorrection = { verifiedAt: '2026-11-22T12:00:00Z', changes: [{ matchId: 'earlier' }] };
+  const updated = run({ source: rescheduled, prior: { ...prior, dateCorrections: [earlierCorrection] } });
   assert.deepEqual(updated.schedules, [{ ...fixture, date: '2026-11-21' }]);
   assert.equal(updated.matches[0].date, '2026-11-21T12:00:00.000Z');
   assert.equal(updated.matches[0].createdAt, record.createdAt);
   assert.equal(updated.matches[0].officialDate, '2026-11-21');
-  assert.equal(updated.evidence.dateCorrections[0].changes[0].previousDate, record.date);
+  assert.deepEqual(updated.evidence.dateCorrections[0], earlierCorrection);
+  assert.equal(updated.evidence.dateCorrections.at(-1).changes[0].previousDate, record.date);
   assert.equal(updated.evidence.matches[0].metadataSha256, metadataHash(updated.matches[0]));
   const pageAdjusted = structuredClone(source);
   pageAdjusted.fixtures[0].adjustedDate = '2026-12-13';
-  const adjustedResult = run({ source: pageAdjusted });
-  assert.equal(adjustedResult.schedules[0].date, '2026-12-13');
-  assert.equal(adjustedResult.matches[0].date, '2026-12-13T12:00:00.000Z');
-  assert.equal(adjustedResult.matches[0].officialDate, '2026-12-13');
-  assert.equal(adjustedResult.evidence.matches[0].workbookDate, source.fixtures[0].workbook.date);
-  assert.equal(adjustedResult.evidence.matches[0].preservedResultDate, '2026-12-13T12:00:00.000Z');
+  assert.throws(() => run({ source: pageAdjusted }), /played date requires re-verification/);
+  assert.throws(() => run({ source: pageAdjusted, records: [], prior: { matches: [] } }), /played date requires re-verification/);
+  pageAdjusted.fixtures[0].adjustedDate = pageAdjusted.fixtures[0].workbook.date;
+  assert.equal(run({ source: pageAdjusted }).matches[0].officialDate, pageAdjusted.fixtures[0].workbook.date);
   const adjusted = structuredClone(source);
   adjusted.fixtures[0] = { ...adjusted.fixtures[0], published: false, workbookStatus: 404, adjustedDate: '2026-12-13' };
   delete adjusted.fixtures[0].workbook;
