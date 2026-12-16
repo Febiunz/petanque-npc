@@ -54,10 +54,10 @@ test('refresh cannot call missing published results, incomplete inventories or w
   assert.throws(() => run({ source: disappeared }), /Previously official/);
 });
 
-test('refresh updates dates only on existing fixtures and preserves played-date workbook exceptions', async () => {
+test('refresh uses page dates for results and fixtures while retaining workbook details', async () => {
   const { run, fixture, record, source, prior } = await officialSnapshotCase();
   const rescheduled = structuredClone(source);
-  rescheduled.fixtures[0].workbook.date = '2026-11-21';
+  rescheduled.fixtures[0].roundDate = '2026-11-21';
   const earlierCorrection = { verifiedAt: '2026-11-22T12:00:00Z', changes: [{ matchId: 'earlier' }] };
   const updated = run({ source: rescheduled, prior: { ...prior, dateCorrections: [earlierCorrection] } });
   assert.deepEqual(updated.schedules, [{ ...fixture, date: '2026-11-21' }]);
@@ -66,11 +66,26 @@ test('refresh updates dates only on existing fixtures and preserves played-date 
   assert.equal(updated.matches[0].officialDate, '2026-11-21');
   assert.deepEqual(updated.evidence.dateCorrections[0], earlierCorrection);
   assert.equal(updated.evidence.dateCorrections.at(-1).changes[0].previousDate, record.date);
+  assert.ok(updated.evidence.dateCorrections.at(-1).changes.every((change) => change.sourceUrl === source.pageUrl));
   assert.equal(updated.evidence.matches[0].metadataSha256, metadataHash(updated.matches[0]));
+  assert.equal(updated.evidence.matches[0].workbookDate, source.fixtures[0].workbook.date);
+  assert.deepEqual(updated.matches[0].games, source.fixtures[0].workbook.games);
+  assert.deepEqual(updated.matches[0].playerLineup, record.playerLineup);
+  assert.equal(run({ records: updated.matches, fixtures: updated.schedules, prior: updated.evidence, source: rescheduled }).changed, false);
   const pageAdjusted = structuredClone(source);
   pageAdjusted.fixtures[0].adjustedDate = '2026-12-13';
-  assert.throws(() => run({ source: pageAdjusted }), /played date requires re-verification/);
-  assert.throws(() => run({ source: pageAdjusted, records: [], prior: { matches: [] } }), /played date requires re-verification/);
+  for (const overrides of [{}, { records: [], prior: { ...prior, matches: [] } }]) {
+    const adjustedResult = run({ ...overrides, source: pageAdjusted });
+    assert.equal(adjustedResult.schedules[0].date, '2026-12-13');
+    assert.equal(adjustedResult.matches[0].date, '2026-12-13T12:00:00.000Z');
+    assert.equal(adjustedResult.matches[0].officialDate, '2026-12-13');
+    assert.deepEqual(adjustedResult.matches[0].games, pageAdjusted.fixtures[0].workbook.games);
+    assert.deepEqual(adjustedResult.matches[0].playerLineup, pageAdjusted.fixtures[0].workbook.playerLineup);
+    assert.equal(adjustedResult.evidence.matches[0].workbookDate, pageAdjusted.fixtures[0].workbook.date);
+    assert.equal(adjustedResult.evidence.matches[0].preservedResultDate, '2026-12-13T12:00:00.000Z');
+    assert.ok(adjustedResult.evidence.dateCorrections.at(-1).changes.every((change) => change.sourceUrl === source.pageUrl));
+    assert.equal(run({ records: adjustedResult.matches, fixtures: adjustedResult.schedules, prior: adjustedResult.evidence, source: pageAdjusted }).changed, false);
+  }
   pageAdjusted.fixtures[0].adjustedDate = pageAdjusted.fixtures[0].workbook.date;
   assert.equal(run({ source: pageAdjusted }).matches[0].officialDate, pageAdjusted.fixtures[0].workbook.date);
   const adjusted = structuredClone(source);
@@ -109,7 +124,7 @@ test('refresh replaces local partial and aggregate scores with verified workbook
     assert.equal(updated.matches[0].custom, 'keep');
     assert.equal(updated.matches[0].officialSource, 'nlpetanque');
     assert.deepEqual(updated.evidence.matches[0].rawTotals, source.fixtures[0].totals.slice(2));
-    assert.equal(updated.schedules[0].date, noTotals.fixtures[0].workbook.date);
+    assert.equal(updated.schedules[0].date, noTotals.fixtures[0].roundDate);
     assert.equal(run({ records: updated.matches, fixtures: updated.schedules, prior: updated.evidence, source: noTotals }).changed, false);
   }
   const wrongIdentity = { ...local, homeTeamId: 'other' };

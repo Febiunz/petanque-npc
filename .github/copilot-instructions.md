@@ -96,7 +96,7 @@ cd frontend && npm run preview  # Preview built app (port 4173)
 
 ### Data Integrity
 - Match completion derived from per-division `matches-<divisieId>.json` storage - NEVER use `schedule.status`
-- Schedule identities and pairings are generated locally (round-robin). The official refresh may reconcile only dates on existing fixtures: explicit adjusted/round dates for unplayed fixtures and workbook played dates for completed fixtures. A conflicting adjusted page date requires re-verification. Never generate fixtures or change teams, rounds, IDs or pairings from the website.
+- Schedule identities and pairings are generated locally (round-robin). The official refresh may reconcile only dates on existing fixtures: use the page's adjusted date, otherwise its round date, for both results and fixtures even when the workbook date differs. Never generate fixtures or change teams, rounds, IDs or pairings from the website.
 - All file writes are serialized with in-process mutex
 - No duplicate submissions for same match allowed
 - Duplicate detection is inside the write transaction; blob writes use ETag conditions with bounded retry
