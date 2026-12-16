@@ -1,13 +1,13 @@
 {
   "season": "2026-2027",
-  "retrievedAt": "2026-11-30T20:28:49.332759+00:00",
+  "retrievedAt": "2026-12-16T12:46:47.561036+00:00",
   "pools": {
     "1001": {
       "pageUrl": "https://nlpetanque.nl/topdivisie-2026-2027-1001/",
-      "pageSha256": "37bf1bb9fa8c209dc35e3305c7b40c97bec43d4f30443662642a319a70ed76ef",
+      "pageSha256": "916838e7ad5fe23f502be295b0dff2b2b3122eab3df99732ca93c9140e5a4fb5",
       "coverage": {
-        "publishedCompletedCount": 23,
-        "validatedCount": 23,
+        "publishedCompletedCount": 24,
+        "validatedCount": 24,
         "excludedCount": 0,
         "coverageComplete": true
       },
@@ -105,6 +105,20 @@
           "metadataSha256": "68a18aca1505aa5661847ad8d9fdc3125141a176053a9ee8e0f8afc668b627bd",
           "gamesSha256": "8e9b3a7e4caf5de8ec843698718965b8b3f1386e00d673309c044df70ce292eb",
           "playerLineupSha256": "f025871c7fec5f9af24516d5e3734563fd085fa95ff2d652db3e2c8d3aa57d35"
+        },
+        {
+          "matchId": "100107",
+          "workbookUrl": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/100107.xlsx",
+          "workbookSha256": "a70d0ed14a870238523c2187e6cf74e1802cdfe9b94950ae2a3edcdb1574234e",
+          "workbookDate": "2026-10-03",
+          "preservedResultDate": "2026-12-13T12:00:00.000Z",
+          "rawTotals": [
+            122,
+            101
+          ],
+          "metadataSha256": "4eb7fd94441a52f9bfca47de31c46594dbe932e6e04f9dfda85cba116c0cf1f0",
+          "gamesSha256": "78ba507941f979d3b74bd1b219545f2339270b17579efe83acd6e99f45853688",
+          "playerLineupSha256": "4c150464a5208aa39af53fc17510572bae7b3012c5cea25386e0cc9e08df629e"
         },
         {
           "matchId": "100108",
@@ -347,7 +361,6 @@
       ],
       "standingsVerified": true,
       "unavailableWorkbookMatchIds": [
-        "100107",
         "100125",
         "100126",
         "100127",
@@ -382,7 +395,7 @@
         "100156"
       ],
       "standingsVerifiedAt": "2026-11-18T09:15:21.792532+00:00",
-      "workbookAvailabilityCheckedAt": "2026-11-30T20:28:49.332759+00:00"
+      "workbookAvailabilityCheckedAt": "2026-12-16T12:46:47.561036+00:00"
     },
     "2001": {
       "pageUrl": "https://nlpetanque.nl/2e-divisie-2026-2027-2001/",
@@ -1231,13 +1244,20 @@
       "linkedCount": 168,
       "downloadedCount": 59,
       "notFoundCount": 109
+    },
+    {
+      "retrievedAt": "2026-11-30T20:28:49.332759+00:00",
+      "scope": "all linked fixture workbooks",
+      "linkedCount": 168,
+      "downloadedCount": 71,
+      "notFoundCount": 97
     }
   ],
   "latestExcelDownloadAudit": {
-    "retrievedAt": "2026-11-30T20:28:49.332759+00:00",
+    "retrievedAt": "2026-12-16T12:46:47.561036+00:00",
     "scope": "all linked fixture workbooks",
     "linkedCount": 168,
-    "downloadedCount": 71,
-    "notFoundCount": 97
+    "downloadedCount": 72,
+    "notFoundCount": 96
   }
 }
