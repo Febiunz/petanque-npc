@@ -4423,5 +4423,195 @@
       ]
     },
     "officialSource": "nlpetanque"
+  },
+  {
+    "id": "official-100107",
+    "date": "2026-12-13T12:00:00.000Z",
+    "fixtureId": "100107",
+    "matchId": "100107",
+    "matchNumber": "100107",
+    "homeTeamId": "t-zwijntje-1",
+    "awayTeamId": "petangeske-1",
+    "homeScore": 19,
+    "awayScore": 12,
+    "createdAt": "2026-12-16T12:46:47.561036+00:00",
+    "submittedBy": "NLpetanque official results",
+    "submittedByUid": null,
+    "divisieId": "1001",
+    "divisie": "topdivisie",
+    "scoreFormat": "individual-games-v1",
+    "games": [
+      {
+        "slotId": "tete-1",
+        "homeScore": 13,
+        "awayScore": 8
+      },
+      {
+        "slotId": "tete-2",
+        "homeScore": 8,
+        "awayScore": 13
+      },
+      {
+        "slotId": "tete-3",
+        "homeScore": 13,
+        "awayScore": 5
+      },
+      {
+        "slotId": "tete-4",
+        "homeScore": 7,
+        "awayScore": 13
+      },
+      {
+        "slotId": "tete-5",
+        "homeScore": 13,
+        "awayScore": 12
+      },
+      {
+        "slotId": "tete-6",
+        "homeScore": 13,
+        "awayScore": 5
+      },
+      {
+        "slotId": "doublette-1",
+        "homeScore": 8,
+        "awayScore": 13
+      },
+      {
+        "slotId": "doublette-2",
+        "homeScore": 13,
+        "awayScore": 9
+      },
+      {
+        "slotId": "doublette-3",
+        "homeScore": 13,
+        "awayScore": 3
+      },
+      {
+        "slotId": "triplette-1",
+        "homeScore": 8,
+        "awayScore": 13
+      },
+      {
+        "slotId": "triplette-2",
+        "homeScore": 13,
+        "awayScore": 7
+      }
+    ],
+    "playerLineup": {
+      "source": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/100107.xlsx",
+      "games": {
+        "tete-1": {
+          "home": [
+            "Chantal Brinks-Kamphuis"
+          ],
+          "away": [
+            "Linda van der Voort"
+          ]
+        },
+        "tete-2": {
+          "home": [
+            "Wim Boluijt"
+          ],
+          "away": [
+            "Ricardo Saarloos"
+          ]
+        },
+        "tete-3": {
+          "home": [
+            "Fabian Biesheuvel"
+          ],
+          "away": [
+            "Stefan Scheltema"
+          ]
+        },
+        "tete-4": {
+          "home": [
+            "Christian Saurel"
+          ],
+          "away": [
+            "Eddie Hollestelle"
+          ]
+        },
+        "tete-5": {
+          "home": [
+            "Ferdinand Wiese"
+          ],
+          "away": [
+            "Tom van der Voort"
+          ]
+        },
+        "tete-6": {
+          "home": [
+            "Niels Saurel"
+          ],
+          "away": [
+            "Jos van den Broek"
+          ]
+        },
+        "doublette-1": {
+          "home": [
+            "Diana Logtenberg-de Wolf",
+            "Niels Saurel"
+          ],
+          "away": [
+            "Linda van der Voort",
+            "Eddie Hollestelle"
+          ]
+        },
+        "doublette-2": {
+          "home": [
+            "Ferdinand Wiese",
+            "Jeroen Brinks"
+          ],
+          "away": [
+            "Tom van der Voort",
+            "Stefan Scheltema"
+          ]
+        },
+        "doublette-3": {
+          "home": [
+            "Christian Saurel",
+            "Fabian Biesheuvel"
+          ],
+          "away": [
+            "Ricardo Saarloos",
+            "Irini Kalivianakis"
+          ]
+        },
+        "triplette-1": {
+          "home": [
+            "Diana Logtenberg-de Wolf",
+            "Jeroen Brinks",
+            "Wim Boluijt"
+          ],
+          "away": [
+            "Linda van der Voort",
+            "Eddie Hollestelle",
+            "Ricardo Saarloos"
+          ]
+        },
+        "triplette-2": {
+          "home": [
+            "Christian Saurel",
+            "Fabian Biesheuvel",
+            "Ferdinand Wiese"
+          ],
+          "away": [
+            "Tom van der Voort",
+            "Stefan Scheltema",
+            "Jos van den Broek"
+          ]
+        }
+      },
+      "substitutions": [
+        {
+          "slotId": "doublette-1",
+          "side": "home",
+          "out": "Diana Logtenberg-de Wolf",
+          "in": "Chantal Brinks-Kamphuis"
+        }
+      ]
+    },
+    "officialSource": "nlpetanque"
   }
 ]
