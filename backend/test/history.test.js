@@ -54,45 +54,31 @@ test('refresh cannot call missing published results, incomplete inventories or w
   assert.throws(() => run({ source: disappeared }), /Previously official/);
 });
 
-test('refresh uses page dates for results and fixtures while retaining workbook details', async () => {
+test('refresh ignores official date differences while retaining results and fixtures', async () => {
   const { run, fixture, record, source, prior } = await officialSnapshotCase();
   const rescheduled = structuredClone(source);
   rescheduled.fixtures[0].roundDate = '2026-11-21';
+  rescheduled.fixtures[0].adjustedDate = '2026-12-13';
+  rescheduled.fixtures[0].workbook.date = '2026-12-20';
   const earlierCorrection = { verifiedAt: '2026-11-22T12:00:00Z', changes: [{ matchId: 'earlier' }] };
   const updated = run({ source: rescheduled, prior: { ...prior, dateCorrections: [earlierCorrection] } });
-  assert.deepEqual(updated.schedules, [{ ...fixture, date: '2026-11-21' }]);
-  assert.equal(updated.matches[0].date, '2026-11-21T12:00:00.000Z');
-  assert.equal(updated.matches[0].createdAt, record.createdAt);
-  assert.equal(updated.matches[0].officialDate, '2026-11-21');
-  assert.deepEqual(updated.evidence.dateCorrections[0], earlierCorrection);
-  assert.equal(updated.evidence.dateCorrections.at(-1).changes[0].previousDate, record.date);
-  assert.ok(updated.evidence.dateCorrections.at(-1).changes.every((change) => change.sourceUrl === source.pageUrl));
-  assert.equal(updated.evidence.matches[0].metadataSha256, metadataHash(updated.matches[0]));
-  assert.equal(updated.evidence.matches[0].workbookDate, source.fixtures[0].workbook.date);
-  assert.deepEqual(updated.matches[0].games, source.fixtures[0].workbook.games);
-  assert.deepEqual(updated.matches[0].playerLineup, record.playerLineup);
-  assert.equal(run({ records: updated.matches, fixtures: updated.schedules, prior: updated.evidence, source: rescheduled }).changed, false);
-  const pageAdjusted = structuredClone(source);
-  pageAdjusted.fixtures[0].adjustedDate = '2026-12-13';
-  for (const overrides of [{}, { records: [], prior: { ...prior, matches: [] } }]) {
-    const adjustedResult = run({ ...overrides, source: pageAdjusted });
-    assert.equal(adjustedResult.schedules[0].date, '2026-12-13');
-    assert.equal(adjustedResult.matches[0].date, '2026-12-13T12:00:00.000Z');
-    assert.equal(adjustedResult.matches[0].officialDate, '2026-12-13');
-    assert.deepEqual(adjustedResult.matches[0].games, pageAdjusted.fixtures[0].workbook.games);
-    assert.deepEqual(adjustedResult.matches[0].playerLineup, pageAdjusted.fixtures[0].workbook.playerLineup);
-    assert.equal(adjustedResult.evidence.matches[0].workbookDate, pageAdjusted.fixtures[0].workbook.date);
-    assert.equal(adjustedResult.evidence.matches[0].preservedResultDate, '2026-12-13T12:00:00.000Z');
-    assert.ok(adjustedResult.evidence.dateCorrections.at(-1).changes.every((change) => change.sourceUrl === source.pageUrl));
-    assert.equal(run({ records: adjustedResult.matches, fixtures: adjustedResult.schedules, prior: adjustedResult.evidence, source: pageAdjusted }).changed, false);
-  }
-  pageAdjusted.fixtures[0].adjustedDate = pageAdjusted.fixtures[0].workbook.date;
-  assert.equal(run({ source: pageAdjusted }).matches[0].officialDate, pageAdjusted.fixtures[0].workbook.date);
+  assert.equal(updated.changed, false);
+  assert.deepEqual(updated.schedules, [fixture]);
+  assert.deepEqual(updated.matches, [record]);
+  assert.deepEqual(updated.evidence.dateCorrections, [earlierCorrection]);
+  const added = run({ records: [], prior: { ...prior, matches: [] }, source: rescheduled });
+  assert.equal(added.matches[0].date, `${fixture.date}T12:00:00.000Z`);
+  assert.equal(added.matches[0].officialDate, undefined);
+  assert.deepEqual(added.matches[0].games, record.games);
+  assert.deepEqual(added.matches[0].playerLineup, record.playerLineup);
+  assert.equal(added.evidence.matches[0].workbookDate, '2026-12-20');
+  assert.equal(run({ records: added.matches, fixtures: added.schedules, prior: added.evidence, source: rescheduled }).changed, false);
   const adjusted = structuredClone(source);
   adjusted.fixtures[0] = { ...adjusted.fixtures[0], published: false, workbookStatus: 404, adjustedDate: '2026-12-13' };
   delete adjusted.fixtures[0].workbook;
   const upcoming = run({ source: adjusted, records: [], prior: { matches: [] } });
-  assert.equal(upcoming.schedules[0].date, '2026-12-13');
+  assert.equal(upcoming.schedules[0].date, fixture.date);
+  assert.equal(upcoming.changed, false);
   assert.deepEqual(upcoming.matches, []);
   const identityDrift = structuredClone(source);
   identityDrift.fixtures[0].home = 'Different team';
@@ -167,8 +153,6 @@ test('official results retain metadata and independently verified totals as the 
       assert.equal(record.date, source.preservedResultDate);
     }
   }
-  const second = await json('../data/matches-2001.json');
-  assert.equal(second.find((row) => row.matchId === '200111').date, '2026-10-10T12:00:00.000Z');
   const top = await json('../data/matches-1001.json');
   for (const [id, home, away] of [['100101', 8, 23], ['100105', 29, 2], ['100109', 12, 19], ['100116', 24, 7]]) {
     const score = validateDetailedScore(top.find((row) => row.matchId === id));

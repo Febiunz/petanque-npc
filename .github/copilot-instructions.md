@@ -96,7 +96,7 @@ cd frontend && npm run preview  # Preview built app (port 4173)
 
 ### Data Integrity
 - Match completion derived from per-division `matches-<divisieId>.json` storage - NEVER use `schedule.status`
-- Schedule identities and pairings are generated locally (round-robin). The official refresh may reconcile only dates on existing fixtures: use the page's adjusted date, otherwise its round date, for both results and fixtures even when the workbook date differs. Never generate fixtures or change teams, rounds, IDs or pairings from the website.
+- Schedule identities and pairings are generated locally (round-robin). The official refresh ignores official date differences, preserves existing result and fixture dates, and uses the stored fixture date for new results. Never generate fixtures or change schedules from the website.
 - All file writes are serialized with in-process mutex
 - No duplicate submissions for same match allowed
 - Duplicate detection is inside the write transaction; blob writes use ETag conditions with bounded retry
@@ -106,7 +106,7 @@ cd frontend && npm run preview  # Preview built app (port 4173)
 - Official results store player names per slot in `playerLineup.games` and mapped substitutions in `playerLineup.substitutions`; Details reads them from the result API. Incomplete substitutions remain in `unassignedSubstitutions`, without guessing a game. Cross-sheet name resolutions and lineup hashes are recorded in provenance separately from preserved result metadata.
 - The 18 November 2026 audit covers 58 official results (18/20/20) and 638 games with player names from 58 sheets. The newly available workbook for `200119` supplies all games and lineups, and the revised `200117` workbook supplies the home `tete-5` name. Totals, teams and schedules were unchanged. Never guess missing games or names.
 - Re-running historical enrichment must preserve lineup evidence (including missing-name evidence) and earlier download/page audits with their original audit dates; `latestExcelDownloadAudit` records the current audit separately. Changed lineup or workbook hashes require re-verification before applying. Reject staging that omits an already-provenanced match or removes a previously verified lineup before any writes.
-- Official refresh uses `scripts/audit-official-npc.py` and `scripts/reconcile-official-npc.mjs`, with mandatory pre/post checks. Keep HTML cells (including empty/adjusted dates), check all linked fixture workbooks and page score cells, and fail incomplete/racing audits instead of reporting unchanged. A fully validated workbook may supply results when all page totals are blank; populated totals must agree. Its scores and lineups replace non-audited local results, including partial or aggregate-only scores, while preserving unrelated metadata. Preserve date corrections and sources in provenance; no-change requires a passing reconciliation check and empty diff.
+- Official refresh uses `scripts/audit-official-npc.py` and `scripts/reconcile-official-npc.mjs`, with mandatory pre/post checks. Keep HTML cells (including empty/adjusted dates), check all linked fixture workbooks and page score cells, and fail incomplete/racing audits instead of reporting unchanged. A fully validated workbook may supply results when all page totals are blank; populated totals must agree. Its scores and lineups replace non-audited local results, including partial or aggregate-only scores, while preserving unrelated metadata. Preserve earlier date corrections and sources in provenance; no-change requires a passing reconciliation check and empty diff.
 
 ### Authentication
 - Firebase ID tokens required for protected endpoints
@@ -219,7 +219,7 @@ cd frontend && npm run preview
 - GitHub Actions workflow: `.github/workflows/azure-deploy.yml`
 - Deployment triggered on push to `main` branch
 - Workflow uploads every `backend/data/*.json` file to container `data` with `--overwrite true`, including results, teams and schedules. Live results and edits not present in the repository are replaced on deployment.
-- The weekday official NPC refresh runs Monday-Friday at 07:12 Europe/Amsterdam time, including daylight-saving adjustments, and proposes match/provenance and date-only schedule patches. Refresh branches use direct pushes and may contain unsigned commits; branch rules must permit them. The separate auto-merge workflow checks the author and file scope, rejects schedule identity changes, updates eligible branches as main advances, and leaves branch protections and manual approvals in force; a successful merge uses the same Azure deployment, not a direct blob write.
+- The weekday official NPC refresh runs Monday-Friday at 07:12 Europe/Amsterdam time, including daylight-saving adjustments, and proposes match/provenance patches. Refresh branches use direct pushes and may contain unsigned commits; branch rules must permit them. The separate auto-merge workflow checks the author and file scope, rejects schedule identity changes, updates eligible branches as main advances, and leaves branch protections and manual approvals in force; a successful merge uses the same Azure deployment, not a direct blob write.
 
 ## Common Tasks and Commands
 

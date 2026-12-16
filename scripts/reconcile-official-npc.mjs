@@ -23,7 +23,6 @@ export function reconcilePool(pool, fixtures, records, teams, prior, source, gen
   const matches = structuredClone(records);
   const evidence = structuredClone(prior);
   const validated = [];
-  const dateChanges = [];
   for (const row of rows) {
     const id = row.matchId;
     const fixture = schedules.find((item) => item.id === id);
@@ -64,14 +63,13 @@ export function reconcilePool(pool, fixtures, records, teams, prior, source, gen
         || !same(record.games, score.games))) {
         throw new Error(`Existing official result conflicts with official workbook: ${id}`);
       }
-      const resultDate = row.adjustedDate || row.roundDate;
       if (!record) {
         record = {
-          id: `official-${id}`, date: `${resultDate}T12:00:00.000Z`, fixtureId: id, matchId: id, matchNumber: id,
+          id: `official-${id}`, date: `${fixture.date}T12:00:00.000Z`, fixtureId: id, matchId: id, matchNumber: id,
           homeTeamId: fixture.homeTeamId, awayTeamId: fixture.awayTeamId,
           homeScore: score.homeScore, awayScore: score.awayScore,
           createdAt: generatedAt, submittedBy: 'NLpetanque official results', submittedByUid: null,
-          officialDate: resultDate, divisieId: pool, divisie: fixture.divisie,
+          divisieId: pool, divisie: fixture.divisie,
         };
         matches.push(record);
       }
@@ -86,13 +84,6 @@ export function reconcilePool(pool, fixtures, records, teams, prior, source, gen
       if (!record.playerLineup || !same(Object.keys(record.playerLineup.games), score.games.map((game) => game.slotId))) {
         throw new Error(`Missing official player lineup: ${id}`);
       }
-      const playedDate = `${resultDate}T12:00:00.000Z`;
-      if (record.date.slice(0, 10) !== resultDate || record.officialDate !== resultDate) {
-        dateChanges.push({ matchId: id, previousDate: record.date, previousOfficialDate: record.officialDate,
-          date: playedDate, sourceUrl: source.pageUrl });
-        record.date = playedDate;
-        record.officialDate = resultDate;
-      }
       const entry = {
         ...previousSource, matchId: id, workbookUrl: row.workbookUrl, workbookSha256: workbook.sha256,
         workbookDate: workbook.date, preservedResultDate: record.date, rawTotals: derivedTotals.slice(2),
@@ -100,15 +91,6 @@ export function reconcilePool(pool, fixtures, records, teams, prior, source, gen
       };
       if (!previousSource && workbook.missingPlayerNames) entry.missingPlayerNames = workbook.missingPlayerNames;
       validated.push(entry);
-    }
-    const date = row.adjustedDate || row.roundDate;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date))) {
-      throw new Error(`Invalid official date: ${id}`);
-    }
-    if (fixture.date !== date) {
-      dateChanges.push({ matchId: id, previousScheduleDate: fixture.date, date,
-        sourceUrl: source.pageUrl });
-      fixture.date = date;
     }
   }
   if (prior.matches.some((entry) => !validated.some((item) => item.matchId === entry.matchId))) {
@@ -124,7 +106,6 @@ export function reconcilePool(pool, fixtures, records, teams, prior, source, gen
     };
     evidence.unavailableWorkbookMatchIds = rows.filter((row) => row.workbookStatus === 404).map((row) => row.matchId);
     evidence.workbookAvailabilityCheckedAt = generatedAt;
-    if (dateChanges.length) evidence.dateCorrections = [...(evidence.dateCorrections || []), { verifiedAt: generatedAt, changes: dateChanges }];
   }
   return { matches, schedules, evidence, changed };
 }
@@ -196,7 +177,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const result = await reconcile(repositoryRoot, snapshot, process.argv.includes('--apply'));
     console.log(JSON.stringify(result, null, 2));
     if (process.argv.includes('--check') && result.changedFiles.length) {
-      throw new Error('Official results/dates remain unreconciled; no-change output is forbidden');
+      throw new Error('Official results remain unreconciled; no-change output is forbidden');
     }
   } catch (error) {
     console.error(error.message);
