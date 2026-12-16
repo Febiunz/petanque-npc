@@ -64,13 +64,14 @@ export function reconcilePool(pool, fixtures, records, teams, prior, source, gen
         || !same(record.games, score.games))) {
         throw new Error(`Existing official result conflicts with official workbook: ${id}`);
       }
+      const resultDate = row.adjustedDate || workbook.date;
       if (!record) {
         record = {
-          id: `official-${id}`, date: `${workbook.date}T12:00:00.000Z`, fixtureId: id, matchId: id, matchNumber: id,
+          id: `official-${id}`, date: `${resultDate}T12:00:00.000Z`, fixtureId: id, matchId: id, matchNumber: id,
           homeTeamId: fixture.homeTeamId, awayTeamId: fixture.awayTeamId,
           homeScore: score.homeScore, awayScore: score.awayScore,
           createdAt: generatedAt, submittedBy: 'NLpetanque official results', submittedByUid: null,
-          officialDate: workbook.date, divisieId: pool, divisie: fixture.divisie,
+          officialDate: resultDate, divisieId: pool, divisie: fixture.divisie,
         };
         matches.push(record);
       }
@@ -85,12 +86,12 @@ export function reconcilePool(pool, fixtures, records, teams, prior, source, gen
       if (!record.playerLineup || !same(Object.keys(record.playerLineup.games), score.games.map((game) => game.slotId))) {
         throw new Error(`Missing official player lineup: ${id}`);
       }
-      const playedDate = `${workbook.date}T12:00:00.000Z`;
-      if (record.date.slice(0, 10) !== workbook.date || record.officialDate !== workbook.date) {
+      const playedDate = `${resultDate}T12:00:00.000Z`;
+      if (record.date.slice(0, 10) !== resultDate || record.officialDate !== resultDate) {
         dateChanges.push({ matchId: id, previousDate: record.date, previousOfficialDate: record.officialDate,
-          date: playedDate, workbookUrl: row.workbookUrl });
+          date: playedDate, sourceUrl: row.adjustedDate ? source.pageUrl : row.workbookUrl });
         record.date = playedDate;
-        record.officialDate = workbook.date;
+        record.officialDate = resultDate;
       }
       const entry = {
         ...previousSource, matchId: id, workbookUrl: row.workbookUrl, workbookSha256: workbook.sha256,
@@ -100,13 +101,13 @@ export function reconcilePool(pool, fixtures, records, teams, prior, source, gen
       if (!previousSource && workbook.missingPlayerNames) entry.missingPlayerNames = workbook.missingPlayerNames;
       validated.push(entry);
     }
-    const date = row.workbook ? row.workbook.date : row.adjustedDate || row.roundDate;
+    const date = row.adjustedDate || (row.workbook ? row.workbook.date : row.roundDate);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date))) {
       throw new Error(`Invalid official date: ${id}`);
     }
     if (fixture.date !== date) {
       dateChanges.push({ matchId: id, previousScheduleDate: fixture.date, date,
-        sourceUrl: row.workbook ? row.workbookUrl : source.pageUrl });
+        sourceUrl: row.adjustedDate ? source.pageUrl : row.workbook ? row.workbookUrl : source.pageUrl });
       fixture.date = date;
     }
   }

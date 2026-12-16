@@ -136,10 +136,9 @@ class OfficialPageTests(unittest.TestCase):
             audit.parse_sheet(sheet, fixture)
         fixture["totals"] = None
         fixture["adjustedDate"] = "2026-12-13"
-        with self.assertRaisesRegex(ValueError, "date disagree"):
-            audit.parse_sheet(sheet, fixture)
-        fixture["adjustedDate"] = None
         values["P13"] = 31
+        self.assertEqual(audit.parse_sheet(sheet, fixture)["date"], "2026-10-03")
+        fixture["adjustedDate"] = None
         fixture["totals"] = [30, 1, 143, 0]
         with self.assertRaisesRegex(ValueError, "totals disagree"):
             audit.parse_sheet(sheet, fixture)

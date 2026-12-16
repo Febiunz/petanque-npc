@@ -160,8 +160,6 @@ def parse_sheet(sheet, fixture):
     if not isinstance(played, (date, datetime)):
         raise ValueError(f"Missing played date in workbook: {mid}")
     played = played.date().isoformat() if isinstance(played, datetime) else played.isoformat()
-    if fixture["adjustedDate"] and fixture["adjustedDate"] != played:
-        raise ValueError(f"Adjusted page date and played workbook date disagree: {mid}")
     for cell, label in [("A16", "tête"), ("A38", "doublette"), ("A62", "triplette"),
                         ("M17", "uitslag"), ("P17", "punten")]:
         if label not in text(sheet[cell].value).lower():

@@ -65,6 +65,14 @@ test('refresh updates dates only on existing fixtures and preserves played-date 
   assert.equal(updated.matches[0].officialDate, '2026-11-21');
   assert.equal(updated.evidence.dateCorrections[0].changes[0].previousDate, record.date);
   assert.equal(updated.evidence.matches[0].metadataSha256, metadataHash(updated.matches[0]));
+  const pageAdjusted = structuredClone(source);
+  pageAdjusted.fixtures[0].adjustedDate = '2026-12-13';
+  const adjustedResult = run({ source: pageAdjusted });
+  assert.equal(adjustedResult.schedules[0].date, '2026-12-13');
+  assert.equal(adjustedResult.matches[0].date, '2026-12-13T12:00:00.000Z');
+  assert.equal(adjustedResult.matches[0].officialDate, '2026-12-13');
+  assert.equal(adjustedResult.evidence.matches[0].workbookDate, source.fixtures[0].workbook.date);
+  assert.equal(adjustedResult.evidence.matches[0].preservedResultDate, '2026-12-13T12:00:00.000Z');
   const adjusted = structuredClone(source);
   adjusted.fixtures[0] = { ...adjusted.fixtures[0], published: false, workbookStatus: 404, adjustedDate: '2026-12-13' };
   delete adjusted.fixtures[0].workbook;
