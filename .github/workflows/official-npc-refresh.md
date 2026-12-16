@@ -14,6 +14,7 @@ permissions:
   contents: read
   pull-requests: read
 engine: copilot
+model-routing: false
 timeout-minutes: 30
 strict: true
 sandbox:
