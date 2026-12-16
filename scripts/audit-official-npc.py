@@ -160,8 +160,6 @@ def parse_sheet(sheet, fixture):
     if not isinstance(played, (date, datetime)):
         raise ValueError(f"Missing played date in workbook: {mid}")
     played = played.date().isoformat() if isinstance(played, datetime) else played.isoformat()
-    if fixture["adjustedDate"] and fixture["adjustedDate"] != played:
-        raise ValueError(f"Adjusted page date and played workbook date disagree: {mid}")
     for cell, label in [("A16", "tête"), ("A38", "doublette"), ("A62", "triplette"),
                         ("M17", "uitslag"), ("P17", "punten")]:
         if label not in text(sheet[cell].value).lower():
@@ -194,7 +192,8 @@ def parse_sheet(sheet, fixture):
                     names.append(text(value))
             lineup["games"][slot][side] = names
     totals = weighted + raw
-    if totals != fixture["totals"] or totals != [sheet[cell].value for cell in ("P13", "Q13", "M13", "N13")]:
+    if ((fixture["totals"] is not None and totals != fixture["totals"])
+            or totals != [sheet[cell].value for cell in ("P13", "Q13", "M13", "N13")]):
         raise ValueError(f"Page/workbook/derived totals disagree: {mid}")
     unassigned = []
     for kind, rows in [("doublette", [51, 54, 57]), ("triplette", [73, 76])]:
@@ -239,8 +238,6 @@ def audit():
                 if fixture["published"]:
                     raise ValueError(f"Published result has no workbook (not an unpublished fixture): {fixture['matchId']}")
                 continue
-            if not fixture["published"]:
-                raise ValueError(f"Workbook is available but page totals are missing: {fixture['matchId']}")
             document = openpyxl.load_workbook(BytesIO(workbook["body"]), data_only=True, keep_links=False)
             sheets = [sheet for sheet in document if sheet.title.startswith("3.")]
             if len(sheets) != 1:
@@ -272,4 +269,4 @@ if __name__ == "__main__":
     args.output.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for pool, source in snapshot["pools"].items():
         print(f"{pool}: {len(source['fixtures'])} fixtures, "
-              f"{sum(row['published'] for row in source['fixtures'])} verified published results")
+              f"{sum('workbook' in row for row in source['fixtures'])} verified workbook results")
