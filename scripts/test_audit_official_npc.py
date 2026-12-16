@@ -1,5 +1,7 @@
 import importlib.util
+from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -14,6 +16,29 @@ def fixture_html(adjusted="", scores=("9", "22", "93", "116")):
              '<a href="https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/100106.xlsx">klik hier</a>']
     return ('<table><tr><td colspan="4"><b>2. ZATERDAG 3 OKTOBER</b></td></tr><tr>'
             + "".join(f"<td>{value}</td>" for value in cells) + "</tr></table>")
+
+
+def workbook_sheet():
+    values = {
+        "A7": "wedstrijd", "D7": 100106, "G7": "datum", "J7": date(2026, 10, 3),
+        "A11": "Le Biberon 1", "G11": "CdP Les Cailloux 1",
+        "A16": "tête", "A38": "doublette", "A62": "triplette",
+        "M17": "uitslag", "P17": "punten", "P13": 31, "Q13": 0, "M13": 143, "N13": 0,
+    }
+    for _, row, _, _ in audit.SLOTS:
+        values[f"M{row}"] = 13
+        values[f"N{row}"] = 0
+
+    class Sheet:
+        title = "3. Digitaal wedstrijdformulier"
+
+        def __getitem__(self, key):
+            return SimpleNamespace(value=values.get(key))
+
+        def cell(self, row, col):
+            return self[f"{chr(ord('A') + col - 1)}{row}"]
+
+    return Sheet(), values
 
 
 class OfficialPageTests(unittest.TestCase):
@@ -81,6 +106,43 @@ class OfficialPageTests(unittest.TestCase):
                 patch.dict("sys.modules", {"openpyxl": type("Openpyxl", (), {"__version__": "3.1.5"})}):
             with self.assertRaisesRegex(ValueError, "page changed during audit"):
                 audit.audit()
+
+    def test_complete_workbook_without_page_totals_is_verified(self):
+        sheet, values = workbook_sheet()
+        document = [sheet]
+        document = type("Document", (list,), {"close": lambda self: None})(document)
+        openpyxl = SimpleNamespace(__version__="3.1.5", load_workbook=lambda *args, **kwargs: document)
+        page = fixture_html(scores=("", "", "", "")).encode()
+        responses = [
+            {"status": 200, "body": page},
+            {"status": 200, "body": b"workbook", "url": "https://nlpetanque.nl/100106.xlsx"},
+            {"status": 200, "body": page},
+        ]
+        with patch.object(audit, "PAGES", {"1001": audit.PAGES["1001"]}), \
+                patch.object(audit, "download", side_effect=responses), \
+                patch.dict("sys.modules", {"openpyxl": openpyxl}):
+            row, = audit.audit()["pools"]["1001"]["fixtures"]
+        self.assertFalse(row["published"])
+        self.assertIsNone(row["totals"])
+        self.assertEqual(len(row["workbook"]["games"]), 11)
+
+        fixture, = self.parse(fixture_html(scores=("", "", "", "")))
+        values["M18"] = None
+        with self.assertRaisesRegex(ValueError, "Invalid/incomplete workbook game"):
+            audit.parse_sheet(sheet, fixture)
+        values["M18"] = 13
+        values["P13"] = 30
+        with self.assertRaisesRegex(ValueError, "totals disagree"):
+            audit.parse_sheet(sheet, fixture)
+        fixture["totals"] = None
+        fixture["adjustedDate"] = "2026-12-13"
+        with self.assertRaisesRegex(ValueError, "date disagree"):
+            audit.parse_sheet(sheet, fixture)
+        fixture["adjustedDate"] = None
+        values["P13"] = 31
+        fixture["totals"] = [30, 1, 143, 0]
+        with self.assertRaisesRegex(ValueError, "totals disagree"):
+            audit.parse_sheet(sheet, fixture)
 
 
 if __name__ == "__main__":
