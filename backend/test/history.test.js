@@ -65,6 +65,14 @@ test('refresh updates dates only on existing fixtures and preserves played-date 
   assert.equal(updated.matches[0].officialDate, '2026-11-21');
   assert.equal(updated.evidence.dateCorrections[0].changes[0].previousDate, record.date);
   assert.equal(updated.evidence.matches[0].metadataSha256, metadataHash(updated.matches[0]));
+  const pageAdjusted = structuredClone(source);
+  pageAdjusted.fixtures[0].adjustedDate = '2026-12-13';
+  const adjustedResult = run({ source: pageAdjusted });
+  assert.equal(adjustedResult.schedules[0].date, '2026-12-13');
+  assert.equal(adjustedResult.matches[0].date, '2026-12-13T12:00:00.000Z');
+  assert.equal(adjustedResult.matches[0].officialDate, '2026-12-13');
+  assert.equal(adjustedResult.evidence.matches[0].workbookDate, source.fixtures[0].workbook.date);
+  assert.equal(adjustedResult.evidence.matches[0].preservedResultDate, '2026-12-13T12:00:00.000Z');
   const adjusted = structuredClone(source);
   adjusted.fixtures[0] = { ...adjusted.fixtures[0], published: false, workbookStatus: 404, adjustedDate: '2026-12-13' };
   delete adjusted.fixtures[0].workbook;
@@ -77,6 +85,40 @@ test('refresh updates dates only on existing fixtures and preserves played-date 
   const changedWorkbook = structuredClone(source);
   changedWorkbook.fixtures[0].workbook.sha256 = 'f'.repeat(64);
   assert.throws(() => run({ source: changedWorkbook }), /requires re-verification/);
+});
+
+test('refresh replaces local partial and aggregate scores with verified workbook data even without page totals', async () => {
+  const { run, record, source, prior } = await officialSnapshotCase();
+  const noTotals = structuredClone(source);
+  noTotals.fixtures[0].published = false;
+  noTotals.fixtures[0].totals = null;
+  const blankGames = record.games.map(({ slotId }) => ({ slotId, homeScore: null, awayScore: null }));
+  const local = { ...record, homeScore: 0, awayScore: 0, games: blankGames,
+    playerLineup: { games: {} }, custom: 'keep' };
+  delete local.officialSource;
+  const emptyPrior = { ...prior, matches: [] };
+  for (const existing of [
+    local,
+    { ...local, games: blankGames.map((game, i) => i ? game : record.games[0]) },
+    { ...local, games: undefined, scoreFormat: 'aggregate-v1', homeScore: 19, awayScore: 12 },
+  ]) {
+    const updated = run({ records: [existing], prior: emptyPrior, source: noTotals });
+    assert.deepEqual(updated.matches[0].games, record.games);
+    assert.deepEqual(updated.matches[0].playerLineup, record.playerLineup);
+    assert.deepEqual([updated.matches[0].homeScore, updated.matches[0].awayScore], [record.homeScore, record.awayScore]);
+    assert.equal(updated.matches[0].custom, 'keep');
+    assert.equal(updated.matches[0].officialSource, 'nlpetanque');
+    assert.deepEqual(updated.evidence.matches[0].rawTotals, source.fixtures[0].totals.slice(2));
+    assert.equal(updated.schedules[0].date, noTotals.fixtures[0].workbook.date);
+    assert.equal(run({ records: updated.matches, fixtures: updated.schedules, prior: updated.evidence, source: noTotals }).changed, false);
+  }
+  const wrongIdentity = { ...local, homeTeamId: 'other' };
+  assert.throws(() => run({ records: [wrongIdentity], prior: emptyPrior, source: noTotals }), /identity conflicts/);
+  const mismatch = structuredClone(source);
+  mismatch.fixtures[0].totals[0]++;
+  assert.throws(() => run({ source: mismatch }), /inconsistent official score/);
+  const added = run({ records: [], prior: emptyPrior, source: noTotals });
+  assert.deepEqual(added.matches[0].games, record.games);
 });
 
 test('official results retain metadata and independently verified totals as the season grows', async () => {
