@@ -72,7 +72,7 @@ jobs:
               exists=$(az storage blob exists --container-name data --name "$name" \
                 --query exists --output tsv --connection-string "$AZURE_STORAGE_CONNECTION_STRING")
               etag=""
-              if [ "$exists" = "true" ]; then
+              if [ "${exists,,}" = "true" ]; then
                 etag=$(az storage blob show --container-name data --name "$name" \
                   --query properties.etag --output tsv --connection-string "$AZURE_STORAGE_CONNECTION_STRING") || {
                   attempt=$((attempt + 1))
