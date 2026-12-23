@@ -100,7 +100,7 @@ cd frontend && npm run preview  # Preview built app (port 4173)
 - All file writes are serialized with in-process mutex
 - No duplicate submissions for same match allowed
 - Duplicate detection is inside the write transaction; blob writes use ETag conditions with bounded retry
-- Historical enrichment preserves every original record field in repository data; provenance is in backend/history/provenance.json. Deployment replaces live blobs with repository data.
+- Historical enrichment preserves every original record field in repository data; provenance is in backend/history/provenance.json. Deployment uses that provenance and `officialSource: "nlpetanque"` to replace matching production results with verified repository results, while preserving production results without a repository official counterpart.
 - Official results are read-only: audited provenance or an ingestion-set `officialSource: "nlpetanque"` marker is authoritative, never request flags. GET computes `official`; both write modes enforce a 409 lock within transactions and ETag retries. Enrichment adds the marker without changing historical metadata hashes.
 - Quick totals preserve matching detailed games; conflicting/inconsistent entered games require Details (409). Entirely blank sheets may become aggregate-only results; retain unrelated metadata.
 - Official results store player names per slot in `playerLineup.games` and mapped substitutions in `playerLineup.substitutions`; Details reads them from the result API. Incomplete substitutions remain in `unassignedSubstitutions`, without guessing a game. Cross-sheet name resolutions and lineup hashes are recorded in provenance separately from preserved result metadata.
@@ -218,7 +218,7 @@ cd frontend && npm run preview
 - Frontend deploys to Azure Static Web Apps
 - GitHub Actions workflow: `.github/workflows/azure-deploy.yml`
 - Deployment triggered on push to `main` branch
-- Workflow uploads every `backend/data/*.json` file to container `data` with `--overwrite true`, including results, teams and schedules. Live results and edits not present in the repository are replaced on deployment.
+- Workflow uploads teams and schedules to container `data` with `--overwrite true`. It merges match result blobs by match ID: official repository results replace matching production entries, production entries without a repository official counterpart are preserved, and repository-only results are added only when the production entry is absent.
 - The weekday official NPC refresh runs Monday-Friday at 07:12 Europe/Amsterdam time, including daylight-saving adjustments, and proposes match/provenance patches. Refresh branches use direct pushes and may contain unsigned commits; branch rules must permit them. The separate auto-merge workflow checks the author and file scope, rejects schedule identity changes, updates eligible branches as main advances, and leaves branch protections and manual approvals in force; a successful merge uses the same Azure deployment, not a direct blob write.
 
 ## Common Tasks and Commands
