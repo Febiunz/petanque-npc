@@ -57,13 +57,55 @@ jobs:
           publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
           package: ./backend-deploy.zip
 
-      # Repository data is authoritative; deployment replaces existing blobs.
-      - name: Upload backend data files to Azure Blob Storage
+      # Verified repository results replace matching production results; other live results are preserved.
+      - name: Merge results and upload backend data files to Azure Blob Storage
         env:
           AZURE_STORAGE_CONNECTION_STRING: ${{ secrets.AZURE_STORAGE_CONNECTION_STRING }}
         run: |
+          merge_dir=$(mktemp -d)
+          trap 'rm -rf "$merge_dir"' EXIT
           az storage container create --name data --connection-string "$AZURE_STORAGE_CONNECTION_STRING"
+          for file in data/matches-*.json; do
+            name=$(basename "$file")
+            attempt=1
+            while [ "$attempt" -le 3 ]; do
+              exists=$(az storage blob exists --container-name data --name "$name" \
+                --query exists --output tsv --connection-string "$AZURE_STORAGE_CONNECTION_STRING")
+              etag=""
+              if [ "${exists,,}" = "true" ]; then
+                etag=$(az storage blob show --container-name data --name "$name" \
+                  --query properties.etag --output tsv --connection-string "$AZURE_STORAGE_CONNECTION_STRING") || {
+                  attempt=$((attempt + 1))
+                  continue
+                }
+                if ! az storage blob download --container-name data --name "$name" \
+                  --file "$merge_dir/$name" --overwrite true --if-match "$etag" \
+                  --connection-string "$AZURE_STORAGE_CONNECTION_STRING"; then
+                  attempt=$((attempt + 1))
+                  continue
+                fi
+              else
+                printf '[]\n' > "$merge_dir/$name"
+              fi
+              node ../scripts/merge-deployment-results.mjs "$file" "$merge_dir/$name" "$merge_dir/merged-$name"
+              if [ -n "$etag" ]; then
+                if az storage blob upload --container-name data --name "$name" --file "$merge_dir/merged-$name" \
+                  --overwrite true --if-match "$etag" --connection-string "$AZURE_STORAGE_CONNECTION_STRING"; then
+                  break
+                fi
+              elif az storage blob upload --container-name data --name "$name" --file "$merge_dir/merged-$name" \
+                --overwrite true --if-none-match '*' --connection-string "$AZURE_STORAGE_CONNECTION_STRING"; then
+                break
+              fi
+              attempt=$((attempt + 1))
+            done
+            if [ "$attempt" -gt 3 ]; then
+              echo "Could not safely merge $name after three attempts" >&2
+              exit 1
+            fi
+          done
           for file in data/*.json; do
+            case "$file" in data/matches-*.json) continue ;; esac
             name=$(basename "$file")
             az storage blob upload --container-name data --name "$name" --file "$file" \
               --overwrite true --connection-string "$AZURE_STORAGE_CONNECTION_STRING"
