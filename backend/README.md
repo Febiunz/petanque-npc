@@ -35,7 +35,7 @@ Signed-in users may create or revise nonofficial results at any time. Edits pres
 Official results are locked by audited `history/provenance.json` or persisted `officialSource: "nlpetanque"` set at historical enrichment. Request-supplied official flags are ignored. GET adds computed `official`; both write modes reject official results with 409 within the transaction, rechecking on conditional blob retries if an import wins a race. Both frontend entry screens remain viewable but disable saving with a Dutch explanation.
 
 Duplicate checks occur within serialized atomic local writes or ETag-conditional blob transactions. New results return 201 and revisions return 200. Conditional conflicts retry against fresh data; storage failures never report success.
-Deployment uploads every `data/*.json` file with `--overwrite true`, including result blobs. Repository data replaces the corresponding production blobs, so live results and edits not present in the repository are lost on deployment.
+Deployment uploads teams and schedules with `--overwrite true`. Before uploading each result blob, it merges repository and production results by match ID: repository results recognized as official by the result marker or audited provenance replace a matching production result, while other existing production results are preserved. Repository-only results are added only when the production blob has no result for that match.
 
 `RESULTS_DATA_DIR` and `SCHEDULE_DATA_DIR` isolate local development/test data; `AZURE_STORAGE_CONNECTION_STRING` must be unset for local file mode.
 Run `npm test` in this directory for domain, API, concurrent storage and historical preservation checks. Synthetic authentication and blob operations exist only inside tests, not runtime routes.

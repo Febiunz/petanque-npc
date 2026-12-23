@@ -4608,5 +4608,562 @@
       ]
     },
     "officialSource": "nlpetanque"
+  },
+  {
+    "id": "official-200225",
+    "date": "2026-12-19T12:00:00.000Z",
+    "fixtureId": "200225",
+    "matchId": "200225",
+    "matchNumber": "200225",
+    "homeTeamId": "jbc-randenbroek-1",
+    "awayTeamId": "de-meteoor-1",
+    "homeScore": 22,
+    "awayScore": 9,
+    "createdAt": "2026-12-21T14:59:13.323398+00:00",
+    "submittedBy": "NLpetanque official results",
+    "submittedByUid": null,
+    "divisieId": "2002",
+    "divisie": "2e-divisie",
+    "scoreFormat": "individual-games-v1",
+    "games": [
+      {
+        "slotId": "tete-1",
+        "homeScore": 13,
+        "awayScore": 8
+      },
+      {
+        "slotId": "tete-2",
+        "homeScore": 13,
+        "awayScore": 1
+      },
+      {
+        "slotId": "tete-3",
+        "homeScore": 11,
+        "awayScore": 13
+      },
+      {
+        "slotId": "tete-4",
+        "homeScore": 13,
+        "awayScore": 6
+      },
+      {
+        "slotId": "tete-5",
+        "homeScore": 11,
+        "awayScore": 13
+      },
+      {
+        "slotId": "tete-6",
+        "homeScore": 4,
+        "awayScore": 13
+      },
+      {
+        "slotId": "doublette-1",
+        "homeScore": 13,
+        "awayScore": 0
+      },
+      {
+        "slotId": "doublette-2",
+        "homeScore": 12,
+        "awayScore": 13
+      },
+      {
+        "slotId": "doublette-3",
+        "homeScore": 13,
+        "awayScore": 5
+      },
+      {
+        "slotId": "triplette-1",
+        "homeScore": 13,
+        "awayScore": 11
+      },
+      {
+        "slotId": "triplette-2",
+        "homeScore": 13,
+        "awayScore": 7
+      }
+    ],
+    "playerLineup": {
+      "source": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/200225.xlsx",
+      "games": {
+        "tete-1": {
+          "home": [
+            "Henna Hoefakker-van de Vis"
+          ],
+          "away": [
+            "Amanda Huisman"
+          ]
+        },
+        "tete-2": {
+          "home": [
+            "Edwin van den Ende"
+          ],
+          "away": [
+            "Mike Haarmann"
+          ]
+        },
+        "tete-3": {
+          "home": [
+            "Timo van Korlaar"
+          ],
+          "away": [
+            "Wouter de Ruiter"
+          ]
+        },
+        "tete-4": {
+          "home": [
+            "Richmond van der Huure"
+          ],
+          "away": [
+            "Yvo Jansen"
+          ]
+        },
+        "tete-5": {
+          "home": [
+            "Bas Velthuijsen"
+          ],
+          "away": [
+            "Piet Moret"
+          ]
+        },
+        "tete-6": {
+          "home": [
+            "Dirk Walraven"
+          ],
+          "away": [
+            "Mitch Horn"
+          ]
+        },
+        "doublette-1": {
+          "home": [
+            "Eef Meyer-van Nijkerk",
+            "Richmond van der Huure"
+          ],
+          "away": [
+            "Yvonne Horn-Heijman",
+            "Mitch Horn"
+          ]
+        },
+        "doublette-2": {
+          "home": [
+            "Edwin van den Ende",
+            "Henk Hoefakker"
+          ],
+          "away": [
+            "Mike Haarmann",
+            "Wouter de Ruiter"
+          ]
+        },
+        "doublette-3": {
+          "home": [
+            "Bas Velthuijsen",
+            "Timo van Korlaar"
+          ],
+          "away": [
+            "Yvo Jansen",
+            "Piet Moret"
+          ]
+        },
+        "triplette-1": {
+          "home": [
+            "Eef Meyer-van Nijkerk",
+            "Timo van Korlaar",
+            "Richmond van der Huure"
+          ],
+          "away": [
+            "Mitch Horn",
+            "Amanda Huisman",
+            "Wouter de Ruiter"
+          ]
+        },
+        "triplette-2": {
+          "home": [
+            "Edwin van den Ende",
+            "Henk Hoefakker",
+            "Vincent van der Veer"
+          ],
+          "away": [
+            "Mike Haarmann",
+            "Yvo Jansen",
+            "Piet Moret"
+          ]
+        }
+      },
+      "substitutions": []
+    },
+    "officialSource": "nlpetanque"
+  },
+  {
+    "id": "official-200227",
+    "date": "2026-12-19T12:00:00.000Z",
+    "fixtureId": "200227",
+    "matchId": "200227",
+    "matchNumber": "200227",
+    "homeTeamId": "de-gooiers-1",
+    "awayTeamId": "les-boules-fleuries-1",
+    "homeScore": 24,
+    "awayScore": 7,
+    "createdAt": "2026-12-21T14:59:13.323398+00:00",
+    "submittedBy": "NLpetanque official results",
+    "submittedByUid": null,
+    "divisieId": "2002",
+    "divisie": "2e-divisie",
+    "scoreFormat": "individual-games-v1",
+    "games": [
+      {
+        "slotId": "tete-1",
+        "homeScore": 13,
+        "awayScore": 9
+      },
+      {
+        "slotId": "tete-2",
+        "homeScore": 13,
+        "awayScore": 6
+      },
+      {
+        "slotId": "tete-3",
+        "homeScore": 13,
+        "awayScore": 5
+      },
+      {
+        "slotId": "tete-4",
+        "homeScore": 9,
+        "awayScore": 13
+      },
+      {
+        "slotId": "tete-5",
+        "homeScore": 9,
+        "awayScore": 13
+      },
+      {
+        "slotId": "tete-6",
+        "homeScore": 13,
+        "awayScore": 8
+      },
+      {
+        "slotId": "doublette-1",
+        "homeScore": 13,
+        "awayScore": 4
+      },
+      {
+        "slotId": "doublette-2",
+        "homeScore": 13,
+        "awayScore": 6
+      },
+      {
+        "slotId": "doublette-3",
+        "homeScore": 12,
+        "awayScore": 13
+      },
+      {
+        "slotId": "triplette-1",
+        "homeScore": 13,
+        "awayScore": 5
+      },
+      {
+        "slotId": "triplette-2",
+        "homeScore": 13,
+        "awayScore": 5
+      }
+    ],
+    "playerLineup": {
+      "source": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/200227.xlsx",
+      "games": {
+        "tete-1": {
+          "home": [
+            "Pascale Lhoste"
+          ],
+          "away": [
+            "Nicole Henneke - Schmitz"
+          ]
+        },
+        "tete-2": {
+          "home": [
+            "Milan Gunther Mohr"
+          ],
+          "away": [
+            "André Alders"
+          ]
+        },
+        "tete-3": {
+          "home": [
+            "Ron Tielman"
+          ],
+          "away": [
+            "Dirk Varkevisser"
+          ]
+        },
+        "tete-4": {
+          "home": [
+            "Geert Eshuis"
+          ],
+          "away": [
+            "Bart Varkevisser"
+          ]
+        },
+        "tete-5": {
+          "home": [
+            "Peter Bonarius"
+          ],
+          "away": [
+            "Leroy Dijkman"
+          ]
+        },
+        "tete-6": {
+          "home": [
+            "Stephan Kooistra"
+          ],
+          "away": [
+            "Didier Hallard"
+          ]
+        },
+        "doublette-1": {
+          "home": [
+            "Kimberley Dunki Jacobs",
+            "Peter Bonarius"
+          ],
+          "away": [
+            "Nicole Henneke - Schmitz",
+            "Leroy Dijkman"
+          ]
+        },
+        "doublette-2": {
+          "home": [
+            "Ron Tielman",
+            "Stephan Kooistra"
+          ],
+          "away": [
+            "Mike Kaal",
+            "Dirk Varkevisser"
+          ]
+        },
+        "doublette-3": {
+          "home": [
+            "Geert Eshuis",
+            "Dennis Gunther-Mohr"
+          ],
+          "away": [
+            "Bart Varkevisser",
+            "Didier Hallard"
+          ]
+        },
+        "triplette-1": {
+          "home": [
+            "Kimberley Dunki Jacobs",
+            "Milan Gunther Mohr",
+            "Stefan Vogel"
+          ],
+          "away": [
+            "Nicole Henneke - Schmitz",
+            "André Alders",
+            "Dirk Varkevisser"
+          ]
+        },
+        "triplette-2": {
+          "home": [
+            "Peter Bonarius",
+            "Stephan Kooistra",
+            "Dennis Gunther-Mohr"
+          ],
+          "away": [
+            "Mike Kaal",
+            "Bart Varkevisser",
+            "Didier Hallard"
+          ]
+        }
+      },
+      "substitutions": []
+    },
+    "officialSource": "nlpetanque"
+  },
+  {
+    "id": "official-200228",
+    "date": "2026-12-19T12:00:00.000Z",
+    "fixtureId": "200228",
+    "matchId": "200228",
+    "matchNumber": "200228",
+    "homeTeamId": "puk-haarlem-2",
+    "awayTeamId": "de-bouledozers-1",
+    "homeScore": 17,
+    "awayScore": 14,
+    "createdAt": "2026-12-21T14:59:13.323398+00:00",
+    "submittedBy": "NLpetanque official results",
+    "submittedByUid": null,
+    "divisieId": "2002",
+    "divisie": "2e-divisie",
+    "scoreFormat": "individual-games-v1",
+    "games": [
+      {
+        "slotId": "tete-1",
+        "homeScore": 13,
+        "awayScore": 6
+      },
+      {
+        "slotId": "tete-2",
+        "homeScore": 13,
+        "awayScore": 2
+      },
+      {
+        "slotId": "tete-3",
+        "homeScore": 2,
+        "awayScore": 13
+      },
+      {
+        "slotId": "tete-4",
+        "homeScore": 13,
+        "awayScore": 4
+      },
+      {
+        "slotId": "tete-5",
+        "homeScore": 4,
+        "awayScore": 13
+      },
+      {
+        "slotId": "tete-6",
+        "homeScore": 11,
+        "awayScore": 13
+      },
+      {
+        "slotId": "doublette-1",
+        "homeScore": 6,
+        "awayScore": 13
+      },
+      {
+        "slotId": "doublette-2",
+        "homeScore": 13,
+        "awayScore": 12
+      },
+      {
+        "slotId": "doublette-3",
+        "homeScore": 13,
+        "awayScore": 0
+      },
+      {
+        "slotId": "triplette-1",
+        "homeScore": 10,
+        "awayScore": 13
+      },
+      {
+        "slotId": "triplette-2",
+        "homeScore": 13,
+        "awayScore": 4
+      }
+    ],
+    "playerLineup": {
+      "source": "https://www.nlpetanque.nl/NPC/2026-2027/Uitslagen/200228.xlsx",
+      "games": {
+        "tete-1": {
+          "home": [
+            "Els Hummel"
+          ],
+          "away": [
+            "Patricia Ris"
+          ]
+        },
+        "tete-2": {
+          "home": [
+            "Patrick Liabeuf"
+          ],
+          "away": [
+            "Tygo Wortel"
+          ]
+        },
+        "tete-3": {
+          "home": [
+            "Mike van Veen"
+          ],
+          "away": [
+            "Hans Wortel"
+          ]
+        },
+        "tete-4": {
+          "home": [
+            "Anton Wijker"
+          ],
+          "away": [
+            "Martijn Bos"
+          ]
+        },
+        "tete-5": {
+          "home": [
+            "Jelle Venema"
+          ],
+          "away": [
+            "Michael Kooistra"
+          ]
+        },
+        "tete-6": {
+          "home": [
+            "Arjen Limonard"
+          ],
+          "away": [
+            "Christian Bos"
+          ]
+        },
+        "doublette-1": {
+          "home": [
+            "Janna Bos",
+            "Anton Wijker"
+          ],
+          "away": [
+            "Christian Bos",
+            "Natascha Dorenbos-Boon"
+          ]
+        },
+        "doublette-2": {
+          "home": [
+            "Patrick Liabeuf",
+            "Arjen Limonard"
+          ],
+          "away": [
+            "Martijn Bos",
+            "Hans Wortel"
+          ]
+        },
+        "doublette-3": {
+          "home": [
+            "Mike van Veen",
+            "Jelle Venema"
+          ],
+          "away": [
+            "Michael Kooistra",
+            "Tygo Wortel"
+          ]
+        },
+        "triplette-1": {
+          "home": [
+            "Els Hummel",
+            "Patrick Liabeuf",
+            "Anton Wijker"
+          ],
+          "away": [
+            "Christian Bos",
+            "Natascha Dorenbos-Boon",
+            "Michael Kooistra"
+          ]
+        },
+        "triplette-2": {
+          "home": [
+            "Mike van Veen",
+            "Jelle Venema",
+            "Arjen Limonard"
+          ],
+          "away": [
+            "Martijn Bos",
+            "Vincent Kenter",
+            "Hans Wortel"
+          ]
+        }
+      },
+      "substitutions": [],
+      "unassignedSubstitutions": [
+        {
+          "type": "doublette",
+          "side": "away",
+          "out": "Vincent Kenter",
+          "in": null
+        }
+      ]
+    },
+    "officialSource": "nlpetanque"
   }
 ]
