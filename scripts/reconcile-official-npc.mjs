@@ -23,6 +23,7 @@ export function reconcilePool(pool, fixtures, records, teams, prior, source, gen
   const matches = structuredClone(records);
   const evidence = structuredClone(prior);
   const validated = [];
+  const skipped = [];
   for (const row of rows) {
     const id = row.matchId;
     const fixture = schedules.find((item) => item.id === id);
@@ -33,7 +34,11 @@ export function reconcilePool(pool, fixtures, records, teams, prior, source, gen
     }
     const previousSource = prior.matches.find((item) => item.matchId === id);
     let record = matches.find((item) => matchId(item) === id);
-    if (!row.published && row.workbookStatus === 404) {
+    if (row.published && row.workbookStatus === 404) {
+      if (row.workbook) throw new Error(`Unavailable workbook contains data: ${id}`);
+      if (previousSource) validated.push(previousSource);
+      skipped.push(id);
+    } else if (!row.published && row.workbookStatus === 404) {
       if (row.workbook || previousSource || record?.officialSource === 'nlpetanque') {
         throw new Error(`Previously official result missing or source incomplete: ${id}`);
       }
@@ -101,13 +106,17 @@ export function reconcilePool(pool, fixtures, records, teams, prior, source, gen
     evidence.pageUrl = source.pageUrl;
     evidence.pageSha256 = source.pageSha256;
     evidence.matches = validated;
+    const skippedPreviouslyVerified = skipped.filter((id) => prior.matches.some((entry) => entry.matchId === id)).length;
     evidence.coverage = {
-      publishedCompletedCount: validated.length, validatedCount: validated.length, excludedCount: 0, coverageComplete: true,
+      publishedCompletedCount: validated.length + skipped.length - skippedPreviouslyVerified,
+      validatedCount: validated.length - skippedPreviouslyVerified,
+      excludedCount: skipped.length,
+      coverageComplete: skipped.length === 0,
     };
     evidence.unavailableWorkbookMatchIds = rows.filter((row) => row.workbookStatus === 404).map((row) => row.matchId);
     evidence.workbookAvailabilityCheckedAt = generatedAt;
   }
-  return { matches, schedules, evidence, changed };
+  return { matches, schedules, evidence, changed, skipped };
 }
 
 export async function reconcile(directory, snapshot, apply = false) {
@@ -124,13 +133,15 @@ export async function reconcile(directory, snapshot, apply = false) {
   const provenance = structuredClone(history.data);
   const writes = [];
   const counts = {};
+  const skipped = {};
   for (const pool of pools) {
     const results = await read(`backend/data/matches-${pool}.json`);
     const schedules = await read(`backend/data/schedule-${pool}.json`);
     const teams = await read(`backend/data/teams-${pool}.json`);
     const plan = reconcilePool(pool, schedules.data, results.data, teams.data, history.data.pools[pool],
       snapshot.pools[pool], snapshot.generatedAt);
-    counts[pool] = plan.evidence.matches.length;
+    counts[pool] = snapshot.pools[pool].fixtures.filter((row) => row.workbookStatus === 200).length;
+    skipped[pool] = plan.skipped;
     if (!plan.changed) continue;
     provenance.pools[pool] = plan.evidence;
     for (const [file, data] of [[results, plan.matches], [schedules, plan.schedules]]) {
@@ -163,7 +174,7 @@ export async function reconcile(directory, snapshot, apply = false) {
     }
     for (const { file, data } of writes) await writeFile(file, `${JSON.stringify(data, null, 2)}\n`);
   }
-  return { changedFiles: writes.map(({ file }) => file), counts };
+  return { changedFiles: writes.map(({ file }) => file), counts, skipped };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

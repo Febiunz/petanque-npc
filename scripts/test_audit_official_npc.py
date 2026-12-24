@@ -84,16 +84,21 @@ class OfficialPageTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 audit.official_url(url)
 
-    def test_published_workbook_404_prevents_successful_snapshot(self):
+    def test_published_workbook_404_is_reported_without_reading_workbook(self):
+        page = fixture_html("21-11-2026").encode()
         responses = [
-            {"status": 200, "body": fixture_html("21-11-2026").encode()},
+            {"status": 200, "body": page},
             {"status": 404, "body": b""},
+            {"status": 200, "body": page},
         ]
         with patch.object(audit, "PAGES", {"1001": audit.PAGES["1001"]}), \
                 patch.object(audit, "download", side_effect=responses), \
                 patch.dict("sys.modules", {"openpyxl": type("Openpyxl", (), {"__version__": "3.1.5"})}):
-            with self.assertRaisesRegex(ValueError, "Published result has no workbook"):
-                audit.audit()
+            row, = audit.audit()["pools"]["1001"]["fixtures"]
+        self.assertTrue(row["published"])
+        self.assertEqual(row["totals"], [9, 22, 93, 116])
+        self.assertEqual(row["workbookStatus"], 404)
+        self.assertNotIn("workbook", row)
 
     def test_page_change_during_download_invalidates_snapshot(self):
         responses = [
