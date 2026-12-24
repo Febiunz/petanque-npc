@@ -34,7 +34,7 @@ async function officialSnapshotCase() {
   return { run, record, fixture, source, prior };
 }
 
-test('refresh cannot call missing published results, incomplete inventories or workbook gaps unchanged', async () => {
+test('refresh rejects incomplete inventories and disappearing unpublished official results', async () => {
   const { run, record, source, prior } = await officialSnapshotCase();
   assert.equal(run().changed, false);
   const added = run({ records: [], prior: { ...prior, matches: [] } });
@@ -43,15 +43,49 @@ test('refresh cannot call missing published results, incomplete inventories or w
   assert.deepEqual(added.matches[0].games, record.games);
   assert.throws(() => run({ source: { ...source, fixtures: [] } }), /Incomplete/);
   assert.throws(() => run({ source: { ...source, fixtures: [source.fixtures[0], source.fixtures[0]] } }), /Incomplete/);
-  const unavailable = structuredClone(source);
-  unavailable.fixtures[0].workbookStatus = 404;
-  delete unavailable.fixtures[0].workbook;
-  assert.throws(() => run({ source: unavailable }), /lacks verified workbook/);
   const disappeared = structuredClone(source);
   disappeared.fixtures[0].published = false;
   disappeared.fixtures[0].workbookStatus = 404;
   delete disappeared.fixtures[0].workbook;
   assert.throws(() => run({ source: disappeared }), /Previously official/);
+});
+
+test('refresh skips published 404 workbooks without changing existing results or evidence', async () => {
+  const { run, record, fixture, source, prior } = await officialSnapshotCase();
+  const unavailable = structuredClone(source);
+  unavailable.fixtures[0].workbookStatus = 404;
+  delete unavailable.fixtures[0].workbook;
+  const result = run({ source: unavailable });
+  assert.equal(result.changed, false);
+  assert.deepEqual(result.skipped, [record.matchId]);
+  assert.deepEqual(result.matches, [record]);
+  assert.deepEqual(result.schedules, [fixture]);
+  assert.deepEqual(result.evidence, prior);
+
+  const local = { ...record, scoreFormat: 'aggregate-v1', custom: 'preserve' };
+  delete local.officialSource;
+  const emptyPrior = { ...prior, matches: [] };
+  assert.deepEqual(run({ source: unavailable, records: [local], prior: emptyPrior }).matches, [local]);
+  assert.deepEqual(run({ source: unavailable, records: [], prior: emptyPrior }).matches, []);
+
+  const malformed = structuredClone(unavailable);
+  malformed.fixtures[0].workbook = source.fixtures[0].workbook;
+  assert.throws(() => run({ source: malformed }), /Unavailable workbook contains data/);
+
+  const otherFixture = { ...fixture, id: '100199' };
+  const otherRow = { ...source.fixtures[0], matchId: otherFixture.id };
+  const mixed = run({
+    fixtures: [fixture, otherFixture],
+    source: { ...unavailable, fixtures: [unavailable.fixtures[0], otherRow] },
+  });
+  assert.equal(mixed.changed, true);
+  assert.deepEqual(mixed.matches[0], record);
+  assert.deepEqual(mixed.evidence.matches[0], prior.matches[0]);
+  assert.equal(mixed.matches[1].matchId, otherFixture.id);
+  assert.deepEqual(mixed.evidence.coverage, {
+    publishedCompletedCount: 2, validatedCount: 1, excludedCount: 1, coverageComplete: false,
+  });
+  assert.deepEqual(mixed.evidence.unavailableWorkbookMatchIds, [record.matchId]);
 });
 
 test('refresh ignores official date differences while retaining results and fixtures', async () => {
